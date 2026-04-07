@@ -2,6 +2,8 @@
 
 Geo Visualizer is an interactive, cinematic map-based visualization that showcases the movement, overlap, and spread of civilizations, cultures, trade routes, religious ideas, and historical influence across the Indian subcontinent and nearby connected regions over 5,000 years.
 
+<img width="1434" height="1035" alt="Screenshot 2026-04-07 at 5 45 46 PM" src="https://github.com/user-attachments/assets/a9a3b173-a1e7-4d37-854c-261a1b821ff2" />
+
 ## Features
 
 - **Interactive Timeline (3300 BCE – 1900 CE):** Scrub through history using a responsive timeline grouped into 5 distinct historical eras.
