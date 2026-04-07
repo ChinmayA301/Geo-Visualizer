@@ -1,73 +1,71 @@
-# React + TypeScript + Vite
+# Geo Visualizer: Civilizations of the Subcontinent
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Geo Visualizer is an interactive, cinematic map-based visualization that showcases the movement, overlap, and spread of civilizations, cultures, trade routes, religious ideas, and historical influence across the Indian subcontinent and nearby connected regions over 5,000 years.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Interactive Timeline (3300 BCE – 1900 CE):** Scrub through history using a responsive timeline grouped into 5 distinct historical eras.
+- **Cinematic Dark Map:** Beautiful, distraction-free map built on MapLibre GL and OpenFreeMap.
+- **Dynamic Filtering:** Toggle categories of influence (Trade, Religion, Political, Migration, Language, Art & Architecture, Knowledge & Science).
+- **GPU-Accelerated Data Overlays:** High-performance rendering of historical nodes and animated routes powered by `deck.gl`.
+- **Rich Historical Context:** Click on any node or route to open a detailed narrative panel, complete with modern legacy insights.
+- **Smooth Visual Transitions:** Opacity-based temporal fading ensures a fluid, immersive experience without jarring pop-ins.
+- **Keyboard Controls:** Play/Pause using `Space`, scrub time using `Left Arrow` / `Right Arrow`.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Framework:** React 19 + TypeScript + Vite
+- **Map Engine:** MapLibre GL JS + `react-map-gl`
+- **Visualization:** `deck.gl` (PathLayer, ScatterplotLayer)
+- **State Management:** Zustand
+- **Styling:** Vanilla CSS with custom design tokens (Glassmorphism UI)
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Prerequisites
+- Node.js (v18+ recommended)
+- npm or yarn
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Installation & Execution
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/ChinmayA301/Geo-Visualizer.git
+   cd Geo-Visualizer
+   ```
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Run the development server:
+   ```bash
+   npm run dev
+   ```
+
+4. Open your browser to `http://localhost:5173`.
+
+## Building for Production
+
+To create a production build:
+```bash
+npm run build
 ```
+The optimized bundle will be available in the `dist` directory.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Project Structure
+- `src/components/MapCanvas/`: The core deck.gl rendering and map layers.
+- `src/components/Timeline/`: The custom time-scrubber and playback controls.
+- `src/data/`: Static seed data holding Nodes, Threads, Eras, and Categories.
+- `src/store/`: Global state management with Zustand.
+- `src/hooks/useFilteredData.ts`: Central logic for processing active objects and fade transitions.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Future Plans (Phase 2)
+- **Story Mode:** Curated "auto-played" historical sequences.
+- **Modern Legacy Overlays:** Toggle contemporary borders and modern city names.
+- **Search & Explore:** Text-based search for specific empires, routes, or nodes.
+- **Directional Animations:** Enhanced data flow animations for migration and trade routes.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## License
+MIT License
