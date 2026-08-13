@@ -35,6 +35,18 @@ interface AppState {
   // ─── UI state ──────────────────────────────────────────────
   detailPanelOpen: boolean;
   setDetailPanelOpen: (v: boolean) => void;
+
+  // ─── Map focus ───────────────────────────────────────────────
+  mapViewState: {
+    longitude: number;
+    latitude: number;
+    zoom: number;
+    pitch: number;
+    bearing: number;
+    transitionDuration?: number;
+  };
+  setMapViewState: (viewState: AppState['mapViewState']) => void;
+  requestMapFocus: (longitude: number, latitude: number, zoom: number) => void;
 }
 
 const ALL_CATEGORIES = new Set<Category>([
@@ -43,6 +55,7 @@ const ALL_CATEGORIES = new Set<Category>([
   'political',
   'migration',
   'language',
+  'myth_literature',
   'art_architecture',
   'knowledge_science',
 ]);
@@ -93,4 +106,23 @@ export const useAppStore = create<AppState>((set) => ({
   // UI
   detailPanelOpen: false,
   setDetailPanelOpen: (v) => set({ detailPanelOpen: v }),
+
+  mapViewState: {
+    longitude: 75.0,
+    latitude: 23.0,
+    zoom: 4.0,
+    pitch: 0,
+    bearing: 0,
+  },
+  setMapViewState: (mapViewState) => set({ mapViewState }),
+  requestMapFocus: (longitude, latitude, zoom) =>
+    set((s) => ({
+      mapViewState: {
+        ...s.mapViewState,
+        longitude,
+        latitude,
+        zoom,
+        transitionDuration: 700,
+      },
+    })),
 }));

@@ -1,5 +1,15 @@
 import { Category } from './categories';
 
+export type EvidenceLevel = 'strong' | 'moderate' | 'contested';
+
+export type LinkMechanism =
+  | 'shared_inheritance'
+  | 'documented_contact'
+  | 'translation'
+  | 'local_adaptation'
+  | 'convergent_pattern'
+  | 'modern_reception';
+
 export interface HistoricalThread {
   id: string;
   title: string;
@@ -14,4 +24,10 @@ export interface HistoricalThread {
   modernLegacy?: string;
   importance: 1 | 2 | 3;
   bidirectional: boolean;
+  /** Research metadata is optional so the original historical dataset remains compatible. */
+  evidenceLevel?: EvidenceLevel;
+  mechanism?: LinkMechanism;
+  evidenceNote?: string;
+  counterpoint?: string;
+  sourceRefs?: string[];
 }

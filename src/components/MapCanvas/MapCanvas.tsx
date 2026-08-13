@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import Map, { NavigationControl } from 'react-map-gl/maplibre';
 import DeckGL from '@deck.gl/react';
 import { ScatterplotLayer, PathLayer } from '@deck.gl/layers';
@@ -16,19 +16,10 @@ import { TIME_RANGE } from '../../data/eras';
 import { MapTooltip } from './MapTooltip';
 import './MapCanvas.css';
 
-const INITIAL_VIEW_STATE: MapViewState = {
-  longitude: 75.0,
-  latitude: 23.0,
-  zoom: 4.0,
-  pitch: 0,
-  bearing: 0,
-};
-
 const MAP_STYLE =
   'https://tiles.openfreemap.org/styles/dark';
 
 export function MapCanvas() {
-  const [viewState, setViewState] = useState<MapViewState>(INITIAL_VIEW_STATE);
   const [tooltipInfo, setTooltipInfo] = useState<{
     x: number;
     y: number;
@@ -47,6 +38,8 @@ export function MapCanvas() {
   const hoveredNodeId = useAppStore((s) => s.hoveredNodeId);
   const setHoveredNodeId = useAppStore((s) => s.setHoveredNodeId);
   const setHoveredThreadId = useAppStore((s) => s.setHoveredThreadId);
+  const viewState = useAppStore((s) => s.mapViewState);
+  const setMapViewState = useAppStore((s) => s.setMapViewState);
 
   const { visibleNodes, visibleThreads } = useFilteredData(
     NODES,
@@ -226,19 +219,21 @@ export function MapCanvas() {
     setHoveredThreadId,
   ]);
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const onViewStateChange = useCallback(
-    (params: any) => {
-      setViewState(params.viewState as MapViewState);
-    },
-    []
-  );
-
   return (
     <div className="map-canvas">
       <DeckGL
         viewState={viewState}
-        onViewStateChange={onViewStateChange}
+        onViewStateChange={(params) => {
+          const next = params.viewState as MapViewState;
+          setMapViewState({
+            longitude: next.longitude,
+            latitude: next.latitude,
+            zoom: next.zoom,
+            pitch: next.pitch ?? 0,
+            bearing: next.bearing ?? 0,
+            transitionDuration: undefined,
+          });
+        }}
         controller={true}
         layers={layers}
         getCursor={({ isHovering }) => (isHovering ? 'pointer' : 'grab')}

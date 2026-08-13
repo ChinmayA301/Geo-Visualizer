@@ -111,3 +111,37 @@
   font-size: 13px;
   font-weight: 500;
 }
+
+@media (max-width: 760px) {
+  .filter-rail {
+    top: auto;
+    left: 8px;
+    right: 8px;
+    bottom: 102px;
+    width: auto;
+    padding: 7px;
+    border-radius: var(--radius-md);
+  }
+
+  .filter-rail__header { display: none; }
+
+  .filter-rail__list {
+    flex-direction: row;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .filter-rail__list::-webkit-scrollbar { display: none; }
+
+  .filter-rail__item {
+    width: auto;
+    flex: 0 0 auto;
+    gap: 6px;
+    padding: 6px 8px;
+  }
+
+  .filter-rail__icon { display: none; }
+  .filter-rail__label { font-size: 11px; }
+  .filter-rail__dot { width: 8px; height: 8px; }
+}

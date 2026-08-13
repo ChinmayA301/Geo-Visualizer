@@ -4,6 +4,7 @@ export type Category =
   | 'political'
   | 'migration'
   | 'language'
+  | 'myth_literature'
   | 'art_architecture'
   | 'knowledge_science';
 

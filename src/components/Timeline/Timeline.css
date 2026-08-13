@@ -157,3 +157,18 @@
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
+
+@media (max-width: 760px) {
+  .timeline {
+    padding: 8px 10px 10px;
+    gap: 5px;
+  }
+
+  .timeline__year-display { padding: 0 40px; gap: 7px; }
+  .timeline__year { min-width: 86px; font-size: 17px; }
+  .timeline__era-label { font-size: 9px; letter-spacing: 0.5px; }
+  .timeline__controls { gap: 7px; }
+  .timeline__play-btn { width: 32px; height: 32px; }
+  .timeline__track { height: 18px; }
+  .timeline__speed { display: none; }
+}

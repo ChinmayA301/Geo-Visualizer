@@ -1,6 +1,6 @@
 # Geo Visualizer: Civilizations of the Subcontinent
 
-Geo Visualizer is an interactive, cinematic map-based visualization that showcases the movement, overlap, and spread of civilizations, cultures, trade routes, religious ideas, and historical influence across the Indian subcontinent and nearby connected regions over 5,000 years.
+Geo Visualizer is an interactive, cinematic map-based visualization that showcases the movement, overlap, and spread of civilizations, cultures, trade routes, religious ideas, texts, and historical influence across the Indian subcontinent and its global connections over more than 5,000 years.
 
 <img width="1434" height="1035" alt="Screenshot 2026-04-07 at 5 45 46 PM" src="https://github.com/user-attachments/assets/a9a3b173-a1e7-4d37-854c-261a1b821ff2" />
 
@@ -11,6 +11,8 @@ Geo Visualizer is an interactive, cinematic map-based visualization that showcas
 - **Dynamic Filtering:** Toggle categories of influence (Trade, Religion, Political, Migration, Language, Art & Architecture, Knowledge & Science).
 - **GPU-Accelerated Data Overlays:** High-performance rendering of historical nodes and animated routes powered by `deck.gl`.
 - **Rich Historical Context:** Click on any node or route to open a detailed narrative panel, complete with modern legacy insights.
+- **Comparative Mythology Research Trail:** Follow 11 evidence-scored claims from Indo-European inheritance through Indo-Greek contact, Silk Road art, translation networks, and modern mass media.
+- **Transparent Evidence Model:** Research routes distinguish shared inheritance, documented contact, translation, local adaptation, convergence, and modern reception, with counter-arguments and linked scholarship.
 - **Smooth Visual Transitions:** Opacity-based temporal fading ensures a fluid, immersive experience without jarring pop-ins.
 - **Keyboard Controls:** Play/Pause using `Space`, scrub time using `Left Arrow` / `Right Arrow`.
 
@@ -68,6 +70,10 @@ The optimized bundle will be available in the `dist` directory.
 - **Modern Legacy Overlays:** Toggle contemporary borders and modern city names.
 - **Search & Explore:** Text-based search for specific empires, routes, or nodes.
 - **Directional Animations:** Enhanced data flow animations for migration and trade routes.
+
+## Research dossier
+
+The methodology, analytical route, comparative matrix, and annotated reading library for the mythology and cultural-transmission layer are documented in [RESEARCH_DOSSIER.md](RESEARCH_DOSSIER.md). The dossier explicitly avoids one-directional diffusion claims and separates strong evidence from debated reconstruction.
 
 ## License
 MIT License

@@ -1,6 +1,7 @@
 import { useAppStore } from '../../store/useAppStore';
 import { CATEGORY_MAP } from '../../data/categories';
 import { NODE_MAP } from '../../data/nodes';
+import { RESEARCH_SOURCE_MAP } from '../../data/researchSources';
 import './DetailPanel.css';
 
 function formatYear(year: number): string {
@@ -17,6 +18,21 @@ const NODE_TYPE_LABELS: Record<string, string> = {
   cultural_center: 'Cultural Center',
   region: 'Region',
 };
+
+const EVIDENCE_LABELS = {
+  strong: 'Strong evidence',
+  moderate: 'Moderate evidence',
+  contested: 'Contested model',
+} as const;
+
+const MECHANISM_LABELS = {
+  shared_inheritance: 'Shared inheritance',
+  documented_contact: 'Documented contact',
+  translation: 'Translation chain',
+  local_adaptation: 'Local adaptation',
+  convergent_pattern: 'Mixed / convergent pattern',
+  modern_reception: 'Modern reception',
+} as const;
 
 export function DetailPanel() {
   const selectedNode = useAppStore((s) => s.selectedNode);
@@ -127,6 +143,46 @@ function ThreadDetail() {
       )}
 
       <p className="detail-panel__description">{thread.longSummary}</p>
+
+      {(thread.evidenceLevel || thread.mechanism) && (
+        <div className="detail-panel__section detail-panel__section--evidence">
+          <h4 className="detail-panel__section-title">Evidence model</h4>
+          <div className="detail-panel__evidence-row">
+            {thread.evidenceLevel && (
+              <span className={`detail-panel__evidence detail-panel__evidence--${thread.evidenceLevel}`}>
+                {EVIDENCE_LABELS[thread.evidenceLevel]}
+              </span>
+            )}
+            {thread.mechanism && <span className="detail-panel__mechanism">{MECHANISM_LABELS[thread.mechanism]}</span>}
+          </div>
+          {thread.evidenceNote && <p className="detail-panel__text">{thread.evidenceNote}</p>}
+        </div>
+      )}
+
+      {thread.counterpoint && (
+        <div className="detail-panel__section detail-panel__section--counterpoint">
+          <h4 className="detail-panel__section-title">What this does not prove</h4>
+          <p className="detail-panel__text">{thread.counterpoint}</p>
+        </div>
+      )}
+
+      {thread.sourceRefs && thread.sourceRefs.length > 0 && (
+        <div className="detail-panel__section detail-panel__section--sources">
+          <h4 className="detail-panel__section-title">Research anchors</h4>
+          <div className="detail-panel__source-list">
+            {thread.sourceRefs.map((ref) => {
+              const source = RESEARCH_SOURCE_MAP.get(ref);
+              if (!source) return null;
+              return (
+                <a key={ref} href={source.url} target="_blank" rel="noreferrer">
+                  <span>{source.author} ({source.year})</span>
+                  <span>{source.title}</span>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {thread.modernLegacy && (
         <div className="detail-panel__section detail-panel__section--legacy">

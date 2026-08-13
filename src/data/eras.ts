@@ -46,11 +46,29 @@ export const ERAS: Era[] = [
     description:
       'The Mughal Empire\'s architectural and cultural flowering, the expansion of maritime spice trade, arrival of European trading companies, and the eventual transition to colonial rule.',
   },
+  {
+    id: 'colonial-print',
+    name: 'Colonial & Print Networks',
+    startYear: 1858,
+    endYear: 1947,
+    color: 'hsl(22, 55%, 52%)',
+    description:
+      'Translation, print, comparative philology, reform movements, and empire recast classical traditions as global canons and national inheritances.',
+  },
+  {
+    id: 'broadcast-digital',
+    name: 'Broadcast & Digital Era',
+    startYear: 1948,
+    endYear: 2025,
+    color: 'hsl(188, 62%, 48%)',
+    description:
+      'Film, television, comics, diaspora, games, and networked media continually remake inherited stories for mass and transnational audiences.',
+  },
 ];
 
 export const ERA_MAP = new Map(ERAS.map(e => [e.id, e]));
 
 export const TIME_RANGE = {
   min: -3300,
-  max: 1900,
+  max: 2025,
 } as const;

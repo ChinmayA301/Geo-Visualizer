@@ -471,6 +471,333 @@ export const THREADS: HistoricalThread[] = [
     importance: 2,
     bidirectional: false,
   },
+
+  // ─── MYTH, TEXT & RECEPTION RESEARCH ROUTE ────────────────────
+  {
+    id: 'deep-inheritance-east',
+    title: 'Shared Inheritance — Eastern Branches',
+    category: 'myth_literature',
+    source: 'steppe-caucasus',
+    target: 'vedic-punjab',
+    waypoints: [[57.0, 43.0], [67.0, 37.0]],
+    startYear: -2500,
+    endYear: -1200,
+    summary:
+      'A model of language and population movement behind Indo-Iranian inheritance—not a route traced from a single scripture.',
+    longSummary:
+      'Greek and Sanskrit are branches of the Indo-European language family. Regular sound correspondences allow linguists to reconstruct parts of a proto-language; comparative poetics cautiously reconstructs some formulas and mythic structures. Ancient DNA and archaeology add evidence for population movements, but genes, languages, and stories do not travel as one indivisible package. This line therefore marks a scholarly model at continental scale, not an itinerary, ethnicity, or claim that later Hinduism arrived fully formed from outside South Asia.',
+    modernLegacy:
+      'The best conclusion is layered: inherited materials entered South Asia and were transformed amid older and continuing South Asian languages, practices, ecologies, and institutions.',
+    importance: 3,
+    bidirectional: false,
+    evidenceLevel: 'moderate',
+    mechanism: 'shared_inheritance',
+    evidenceNote:
+      'Language-family descent is strong; reconstructing specific myths and matching them to demographic movements is less certain.',
+    counterpoint:
+      'Population ancestry is not cultural essence. Similar stories can also arise through borrowing, convergence, or later recomposition.',
+    sourceRefs: ['narasimhan-2019', 'lazaridis-2025', 'west-2007', 'watkins-1995'],
+  },
+  {
+    id: 'deep-inheritance-west',
+    title: 'Shared Inheritance — Greek Branch',
+    category: 'myth_literature',
+    source: 'steppe-caucasus',
+    target: 'mycenae',
+    waypoints: [[34.0, 44.0], [26.0, 41.0]],
+    startYear: -2500,
+    endYear: -1200,
+    summary:
+      'Greek inherited language and some poetic materials while continuously absorbing Aegean and Near Eastern traditions.',
+    longSummary:
+      'The Greek branch preserves Indo-European linguistic and poetic inheritance, but Greek mythology is not a fossil. Aegean continuities, Anatolian and Mesopotamian contact, local cult, performance, and centuries of oral composition all shaped the surviving corpus. The western and eastern lines should be read as two divergent branches from older interaction zones—not as a direct Hindu–Greek exchange.',
+    modernLegacy:
+      'Comparing mature pantheons deity-by-deity overstates continuity. The strongest cases combine cognate names, formulas, functions, and multiple related traditions.',
+    importance: 3,
+    bidirectional: false,
+    evidenceLevel: 'moderate',
+    mechanism: 'shared_inheritance',
+    evidenceNote:
+      'Greek–Sanskrit linguistic kinship is secure; the recoverable mythic inventory is partial and debated.',
+    counterpoint:
+      'Greek religion also has major pre-Greek Aegean and Near Eastern components that an Indo-European-only account obscures.',
+    sourceRefs: ['west-2007', 'puhvel-1987', 'nagy-2020'],
+  },
+  {
+    id: 'sky-dawn-twins-comparison',
+    title: 'Sky, Dawn & Divine Twins',
+    category: 'myth_literature',
+    source: 'vedic-punjab',
+    target: 'mycenae',
+    waypoints: [[55.0, 39.0], [38.0, 40.0]],
+    startYear: -1300,
+    endYear: -700,
+    summary:
+      'Dyaus/Zeus, Uṣas/Eos, and Aśvins/Dioscuri form a comparative cluster best explained primarily through inheritance.',
+    longSummary:
+      'The names Vedic Dyaus and Greek Zeus reflect the reconstructed daylight-sky root *dyeu-. Uṣas and Eos are cognate dawn goddesses, and their poetic language retains related formulas such as a "daughter of the sky." The horse-associated rescuing twins—the Aśvins and Dioscuri—preserve a broader comparative complex. These are not proof that one finished pantheon copied the other; each tradition reassigned roles, kinship, ritual importance, and narrative detail.',
+    modernLegacy:
+      'The comparison demonstrates how a motif can remain recognizable while its theological importance changes radically in each descendant tradition.',
+    importance: 3,
+    bidirectional: true,
+    evidenceLevel: 'strong',
+    mechanism: 'shared_inheritance',
+    evidenceNote:
+      'Cognate divine names and formulaic language provide stronger evidence than visual resemblance or shared personality traits alone.',
+    counterpoint:
+      'Indra is not simply Zeus, and the Aśvins are not simply Castor and Pollux; one-to-one equivalence erases historical development.',
+    sourceRefs: ['nagy-2020', 'frame-twins', 'west-2007', 'watkins-1995'],
+  },
+  {
+    id: 'epic-catastrophe-mosaic',
+    title: 'The Epic Catastrophe Mosaic',
+    category: 'myth_literature',
+    source: 'vedic-punjab',
+    target: 'athens',
+    waypoints: [[60.0, 34.0], [44.4, 33.3], [31.0, 36.0]],
+    startYear: -900,
+    endYear: -400,
+    summary:
+      'The Mahābhārata, Greek Epic Cycle, and Mesopotamian traditions share a catastrophe pattern with no single sufficient explanation.',
+    longSummary:
+      'A divine decision to relieve an overburdened earth through an epoch-ending war appears in Greek and Indian epic traditions, while Mesopotamian traditions frame related cosmic crises through flood, famine, and war. Recent scholarship argues for a mosaic: deep inherited story frameworks, areal diffusion, independent development, and later reassimilation. The route bends through Mesopotamia to make the model explicit—not because a recoverable manuscript followed this exact path.',
+    modernLegacy:
+      'The case is methodologically valuable precisely because it resists a winner-takes-all origin claim.',
+    importance: 2,
+    bidirectional: true,
+    evidenceLevel: 'contested',
+    mechanism: 'convergent_pattern',
+    evidenceNote:
+      'The parallel is substantial, but its chronology and mixture of inheritance, contact, and convergence remain debated.',
+    counterpoint:
+      'Selecting only similar episodes can manufacture a stronger parallel than the full narrative traditions support.',
+    sourceRefs: ['kelly-2025', 'west-2007'],
+  },
+  {
+    id: 'indo-greek-contact',
+    title: 'Indo-Greek Contact Becomes Visible',
+    category: 'myth_literature',
+    source: 'ai-khanoum',
+    target: 'vidisha',
+    waypoints: [[71.0, 34.0], [72.79, 33.75]],
+    startYear: -250,
+    endYear: -50,
+    summary:
+      'Bilingual coins, inscriptions, kingdoms, diplomacy, and Buddhist texts replace inferred resemblance with documented contact.',
+    longSummary:
+      'After Alexander and the Seleucids, Greco-Bactrian and Indo-Greek rulers governed culturally mixed territories. Bilingual coinage addressed Greek- and Indian-language publics. Menander appears as Milinda in a Buddhist dialogue tradition. At Vidisha, the Heliodorus pillar records a Greek ambassador from Taxila dedicating a column to Vāsudeva. These sources establish contact and participation, but they do not prove every later Hindu–Greek resemblance arose in this period.',
+    modernLegacy:
+      'Material evidence shifts the question from "did cultures meet?" to "which institutions, forms, and practices changed, for whom, and at what scale?"',
+    importance: 3,
+    bidirectional: true,
+    evidenceLevel: 'strong',
+    mechanism: 'documented_contact',
+    evidenceNote:
+      'Coins, archaeology, and inscriptions securely demonstrate sustained interaction across the Hindu Kush and northwest South Asia.',
+    counterpoint:
+      'The Milindapañha is layered and literary; it should not be read as a verbatim transcript of Menander’s conversations.',
+    sourceRefs: ['bopearachchi-2004', 'mairs-2016', 'harvey-2013'],
+  },
+  {
+    id: 'gandhara-selection',
+    title: 'Gandhara: Form Changes the Message',
+    category: 'art_architecture',
+    source: 'taxila',
+    target: 'kizil',
+    waypoints: [[67.83, 34.83], [73.0, 39.0]],
+    startYear: 50,
+    endYear: 650,
+    summary:
+      'Buddhist patrons and workshops selected Hellenistic, Roman, Iranian, Indian, and Central Asian forms to make new sacred images.',
+    longSummary:
+      'In Gandhara, classical drapery, bodies, narrative devices, and architectural forms were used to express Buddhist subjects. This was neither Greek art wearing an Indian label nor a passive import. Mathura developed a different anthropomorphic Buddha at roughly the same time. As Buddhist art moved through Bamiyan and Kizil, workshops again selected and recombined styles, pigments, costumes, and devotional needs.',
+    modernLegacy:
+      'The globally familiar robed Buddha owes much to these connected workshops, but no single region alone invented the entire image tradition.',
+    importance: 3,
+    bidirectional: false,
+    evidenceLevel: 'strong',
+    mechanism: 'local_adaptation',
+    evidenceNote:
+      'Objects, workshop styles, trade routes, and archaeological contexts make artistic hybridity directly observable.',
+    counterpoint:
+      'The older claim that Greeks simply "invented the Buddha image" understates simultaneous Mathuran innovation and Buddhist agency.',
+    sourceRefs: ['met-gandhara', 'unesco-kizil', 'mairs-2016'],
+  },
+  {
+    id: 'epics-to-southeast-asia',
+    title: 'Epics Become Southeast Asian',
+    category: 'myth_literature',
+    source: 'kanchipuram',
+    target: 'central-java',
+    waypoints: [[90.0, 8.0], [103.87, 13.41]],
+    startYear: 400,
+    endYear: 1400,
+    summary:
+      'Sanskrit prestige, trade, courts, temples, and performance carried epic repertoires east, where they became local traditions.',
+    longSummary:
+      'The Ramayana and Mahabharata spread through maritime networks and a wider Sanskrit cosmopolis. Khmer, Javanese, Thai, Lao, Malay, and Balinese creators did not merely translate: they changed names, plots, characters, ethics, political meanings, and performance conventions. Angkorian reliefs and Javanese wayang are evidence of localization, not cultural duplication.',
+    modernLegacy:
+      'Many communities now treat these adaptations as integral national or regional heritage—a reminder that cultural belonging can be created through long use rather than exclusive origin.',
+    importance: 3,
+    bidirectional: true,
+    evidenceLevel: 'strong',
+    mechanism: 'local_adaptation',
+    evidenceNote:
+      'Inscriptions, manuscripts, temple programs, languages, and living performance traditions document long-term adaptation.',
+    counterpoint:
+      'The older label "Indianization" can hide Southeast Asian agency, selective adoption, and feedback into Indian Ocean networks.',
+    sourceRefs: ['pollock-1996', 'unesco-epics'],
+  },
+  {
+    id: 'panchatantra-westward',
+    title: 'Panchatantra → Kalila wa Dimna → Europe',
+    category: 'myth_literature',
+    source: 'varanasi',
+    target: 'toledo',
+    waypoints: [[63.0, 29.0], [44.58, 33.09], [44.36, 33.32], [15.0, 38.0]],
+    startYear: 550,
+    endYear: 1300,
+    summary:
+      'Animal-statecraft tales moved through Middle Persian and Arabic into many European languages, changing at every translation.',
+    longSummary:
+      'A Sanskrit story complex commonly called the Panchatantra was translated into now-lost Middle Persian, then remade in Arabic by Ibn al-Muqaffaʿ as Kalila wa Dimna. Arabic, Persian, Hebrew, Latin, Castilian, and other versions reordered, added, illustrated, moralized, and politicized the material. The route is unusually well documented, yet no surviving modern version is a transparent copy of an "original."',
+    modernLegacy:
+      'The tradition helped shape global fable, advice literature, children’s publishing, and political allegory; influence is best traced story by story, not assigned wholesale to "Aesop" or "India."',
+    importance: 3,
+    bidirectional: true,
+    evidenceLevel: 'strong',
+    mechanism: 'translation',
+    evidenceNote:
+      'Named translations, manuscript families, and explicit prefaces allow a comparatively secure textual route.',
+    counterpoint:
+      'Individual fable motifs circulated orally and can have multiple sources; not every similar animal tale descends from the Panchatantra.',
+    sourceRefs: ['buchthal-1941', 'gabbay-2024'],
+  },
+  {
+    id: 'buddha-to-saint',
+    title: 'A Buddha Biography Becomes Christian Saints’ Lives',
+    category: 'myth_literature',
+    source: 'bodhgaya',
+    target: 'mount-athos',
+    waypoints: [[64.0, 29.0], [44.36, 33.32], [41.7, 41.7]],
+    startYear: 750,
+    endYear: 1250,
+    summary:
+      'Elements of the Buddha’s life passed through Iranian, Arabic, Georgian, and Greek transformations into Barlaam and Josaphat.',
+    longSummary:
+      'A prince sheltered from suffering encounters sickness, age, and death, then chooses a religious path. Through Manichaean Middle Persian and Arabic recensions, the Buddhist-life narrative was Christianized in Georgian and Greek as Barlaam and Josaphat and spread widely in medieval Europe. Names themselves preserve a transformation of "bodhisattva." This is not a shared prehistoric myth but a chain of radical religious translation.',
+    modernLegacy:
+      'The story entered medieval Christian literature so successfully that its protagonists were treated as saints—a striking case of a tradition crossing doctrinal boundaries by changing identity.',
+    importance: 2,
+    bidirectional: false,
+    evidenceLevel: 'strong',
+    mechanism: 'translation',
+    evidenceNote:
+      'The narrative sequence, transformed names, and recoverable language chain make transmission much more likely than convergence.',
+    counterpoint:
+      'No single clean stemma explains every recension; Manichaean, Islamic, Georgian, and Christian authors each substantially rebuilt the tale.',
+    sourceRefs: ['lang-barlaam'],
+  },
+  {
+    id: 'hellenistic-astrology-india',
+    title: 'Astrology as a Hybrid Knowledge System',
+    category: 'knowledge_science',
+    source: 'alexandria',
+    target: 'ujjain',
+    waypoints: [[44.0, 31.0], [63.0, 29.0]],
+    startYear: -100,
+    endYear: 650,
+    summary:
+      'Horoscopic astrology reached India through Hellenistic and West Asian networks and was reworked with Indian astral science.',
+    longSummary:
+      'The twelve-sign zodiac, planetary iconography, and horoscopic techniques provide evidence of Hellenistic transmission into Sanskrit jyotiṣa. Texts associated with the Yavanajātaka preserve the memory of "Yavana" knowledge, while Indian authors integrated imported techniques with nakṣatras, karma, medicine, ritual timing, and local cosmologies. The same wider network later carried Indian astronomy and calculation westward into Sasanian and Abbasid scholarship.',
+    modernLegacy:
+      'Modern "Western" and "Vedic" astrology are both historically composite. Present-day branding often draws boundaries that ancient practitioners crossed.',
+    importance: 2,
+    bidirectional: true,
+    evidenceLevel: 'moderate',
+    mechanism: 'documented_contact',
+    evidenceNote:
+      'Technical vocabulary and structures support transmission; dates and textual layers of the Yavanajātaka remain under revision.',
+    counterpoint:
+      'Astral observation long predates Hellenistic contact in India, and later Indian astrology cannot be reduced to a Greek import.',
+    sourceRefs: ['pingree-1978', 'mak-2013'],
+  },
+  {
+    id: 'upanishads-europe-america',
+    title: 'Persian, Latin & Transatlantic Upanishads',
+    category: 'myth_literature',
+    source: 'delhi',
+    target: 'concord',
+    waypoints: [[2.35, 48.86], [11.33, 50.98], [-35.0, 47.0]],
+    startYear: 1650,
+    endYear: 1900,
+    summary:
+      'Dara Shikoh’s Persian Upanishads fed a Latin version read by Schopenhauer; Asian texts also entered American Transcendentalism.',
+    longSummary:
+      'Dara Shikoh sponsored a Persian Upanishad translation in the seventeenth century. Anquetil-Duperron rendered that Persian text into Latin as the Oupnek’hat, which became important to Schopenhauer. English and French translations of Indian texts also circulated among Emerson, Thoreau, and Transcendentalist networks. Each reader fitted the texts to local debates about self, nature, religion, and modernity.',
+    modernLegacy:
+      'These receptions influenced philosophy and literature but often universalized selective passages while detaching them from Sanskrit, commentary, ritual, caste, and colonial power.',
+    importance: 3,
+    bidirectional: false,
+    evidenceLevel: 'strong',
+    mechanism: 'translation',
+    evidenceNote:
+      'Translation histories, publication records, notebooks, and libraries document the route and reception.',
+    counterpoint:
+      'Influence did not erase European intellectual sources; Indian materials were incorporated into already developing Romantic and idealist projects.',
+    sourceRefs: ['sep-schopenhauer'],
+  },
+  {
+    id: 'greek-myth-modern-reception',
+    title: 'Greek Myth Through Roman & Renaissance Filters',
+    category: 'myth_literature',
+    source: 'athens',
+    target: 'global-media',
+    waypoints: [[12.5, 41.9], [11.25, 43.77], [2.35, 48.86], [-8.0, 35.0]],
+    startYear: -100,
+    endYear: 2025,
+    summary:
+      'What modern audiences call "Greek myth" often reaches them through Roman poetry, Renaissance art, schools, archaeology, and mass media.',
+    longSummary:
+      'Greek stories were continually reframed by Roman authors such as Ovid and Virgil, medieval allegory, Renaissance courts and artists, neoclassical education, archaeology, nationalism, psychoanalysis, film, comics, and games. The modern canon privileges some ancient variants while forgetting ritual, local cult, and contradictory tellings. This route parallels—but does not equate with—the modern media remaking of Hindu epics.',
+    modernLegacy:
+      'A myth’s apparent timelessness is often the product of institutions that repeatedly select, standardize, teach, illustrate, and commercialize it.',
+    importance: 3,
+    bidirectional: false,
+    evidenceLevel: 'strong',
+    mechanism: 'modern_reception',
+    evidenceNote:
+      'The reception chain is extensively documented, though "impact" varies by language, class, institution, and medium.',
+    counterpoint:
+      'Modern retellings are new works, not degraded copies; canon formation also silences non-elite, local, and competing variants.',
+    sourceRefs: ['west-2007', 'nagy-2020'],
+  },
+  {
+    id: 'hindu-epic-broadcast',
+    title: 'Epic Becomes Broadcast Public Culture',
+    category: 'myth_literature',
+    source: 'delhi',
+    target: 'global-media',
+    waypoints: [[63.0, 35.0], [25.0, 35.0]],
+    startYear: 1987,
+    endYear: 2025,
+    summary:
+      'Television, comics, cinema, diaspora, and digital platforms turn plural epic traditions into shared—and contested—mass culture.',
+    longSummary:
+      'Ramanand Sagar’s Ramayan (1987–1989) created an unprecedented synchronized television public in India while overlapping with the political rise of the Ram Janmabhoomi movement. Amar Chitra Katha, regional cinema, devotional media, diaspora performance, animation, streaming, games, and social platforms continue to standardize some images and multiply others. Media do not merely transmit myth; they change authority, scale, memory, and political use.',
+    modernLegacy:
+      'Today’s "traditional" visual language may be only decades old, even when it presents itself as direct antiquity. Digital media accelerate both plural reinterpretation and polarizing certainty.',
+    importance: 3,
+    bidirectional: true,
+    evidenceLevel: 'strong',
+    mechanism: 'modern_reception',
+    evidenceNote:
+      'Broadcast history and political chronology are clear; causal claims require care because media, organizations, institutions, and audiences interact.',
+    counterpoint:
+      'No television serial, political movement, or national canon exhausts the many Ramayanas and Mahabharatas in South Asia and beyond.',
+    sourceRefs: ['rajagopal-2001', 'pollock-1993'],
+  },
 ];
 
 export const THREAD_MAP = new Map(THREADS.map(t => [t.id, t]));

@@ -4,6 +4,7 @@ import { Timeline } from './components/Timeline/Timeline';
 import { FilterRail } from './components/FilterRail/FilterRail';
 import { DetailPanel } from './components/DetailPanel/DetailPanel';
 import { Legend } from './components/Legend/Legend';
+import { ResearchTrail } from './components/ResearchTrail/ResearchTrail';
 import { useAppStore } from './store/useAppStore';
 import './App.css';
 
@@ -43,13 +44,14 @@ function App() {
       <DetailPanel />
       <Legend />
       <Timeline />
+      <ResearchTrail />
 
       {/* App title overlay */}
       <div className="app__title-bar">
         <h1 className="app__title">
           <span className="app__title-geo">Geo</span>Visualizer
         </h1>
-        <p className="app__subtitle">Civilizations of the Subcontinent</p>
+        <p className="app__subtitle">Culture, movement & living stories</p>
       </div>
     </div>
   );

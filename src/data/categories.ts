@@ -42,6 +42,14 @@ export const CATEGORIES: CategoryMeta[] = [
     icon: '📜',
   },
   {
+    id: 'myth_literature',
+    label: 'Myth & Literature',
+    color: 'hsl(188, 78%, 58%)',
+    glowColor: 'hsla(188, 78%, 58%, 0.4)',
+    rgbColor: [55, 198, 218],
+    icon: '📖',
+  },
+  {
     id: 'art_architecture',
     label: 'Art & Architecture',
     color: 'hsl(320, 70%, 60%)',

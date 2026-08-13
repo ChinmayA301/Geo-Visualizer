@@ -537,6 +537,325 @@ export const NODES: HistoricalNode[] = [
     modernName: 'Aden, Yemen',
     modernLegacy: 'Aden\'s strategic location continues to make it a key node in global maritime trade routes through the Gulf of Aden.',
   },
+  // ─── MYTH, TEXT & RECEPTION RESEARCH ROUTE ────────────────────
+  {
+    id: 'steppe-caucasus',
+    name: 'Steppe–Caucasus Interaction Zone',
+    coordinates: [43.0, 47.0],
+    type: 'region',
+    startYear: -5000,
+    endYear: -1800,
+    description:
+      'A broad prehistoric interaction zone used by current linguistic, archaeological, and genetic models when discussing early Indo-European dispersals. It is a model, not a pinpointed birthplace of a finished mythology.',
+    associatedEras: ['indus-valley', 'vedic'],
+    associatedCultures: ['Early Indo-European-speaking communities', 'Yamnaya-related populations'],
+    importance: 3,
+    modernLegacy:
+      'Comparative reconstruction links languages and some poetic formulas; it does not establish a single people, race, scripture, or unchanged belief system.',
+  },
+  {
+    id: 'vedic-punjab',
+    name: 'Rigvedic Northwest',
+    coordinates: [72.5, 31.5],
+    type: 'region',
+    startYear: -1500,
+    endYear: -800,
+    description:
+      'The northwestern cultural horizon in which the oldest Rigvedic hymns are generally situated. Their layered oral poetry preserves Indo-Iranian and deeper Indo-European inheritances while transforming them in South Asia.',
+    associatedEras: ['vedic'],
+    associatedCultures: ['Vedic', 'Indo-Aryan', 'South Asian'],
+    importance: 3,
+    modernName: 'Punjab and adjoining northwest South Asia',
+    modernLegacy:
+      'The Rigveda remains a ritual text and a foundational archive for historical linguistics, poetics, and the study of early Hindu traditions.',
+  },
+  {
+    id: 'mycenae',
+    name: 'Mycenaean Greece',
+    coordinates: [22.75, 37.73],
+    type: 'cultural_center',
+    startYear: -1700,
+    endYear: -1050,
+    description:
+      'Bronze Age Greek-speaking palace societies. Later Greek poetry combined inherited Indo-European materials with Aegean and Near Eastern traditions across centuries of oral recomposition.',
+    associatedEras: ['vedic'],
+    associatedCultures: ['Mycenaean Greek', 'Aegean'],
+    importance: 3,
+    modernName: 'Mycenae, Greece',
+    modernLegacy:
+      'Linear B confirms an early form of Greek, but the Homeric poems are later compositions rather than transcripts of Mycenaean belief.',
+  },
+  {
+    id: 'athens',
+    name: 'Athens',
+    coordinates: [23.7275, 37.9838],
+    type: 'cultural_center',
+    startYear: -900,
+    endYear: 2025,
+    description:
+      'A major center for the performance, textualization, interpretation, and later archaeological recovery of Greek myth and literature.',
+    associatedEras: ['vedic', 'maurya-gupta', 'broadcast-digital'],
+    associatedCultures: ['Greek', 'Hellenic', 'Mediterranean'],
+    importance: 3,
+    modernName: 'Athens, Greece',
+    modernLegacy:
+      'Greek stories survive through changing media and institutions: ritual, theater, manuscripts, schools, museums, film, games, and global franchises.',
+  },
+  {
+    id: 'ai-khanoum',
+    name: 'Ai Khanoum',
+    coordinates: [69.53, 37.17],
+    type: 'city',
+    startYear: -300,
+    endYear: -145,
+    description:
+      'A Hellenistic city in Bactria with a theater, gymnasium, Greek inscriptions, and local adaptations—material evidence of Greek institutions far east of the Mediterranean.',
+    associatedEras: ['maurya-gupta'],
+    associatedCultures: ['Greco-Bactrian', 'Iranian', 'Central Asian'],
+    importance: 3,
+    modernName: 'Takhar Province, Afghanistan',
+    modernLegacy:
+      'The site complicates both "pure Greek" and "simple diffusion" stories: Hellenistic forms were maintained, selected, and remade locally.',
+  },
+  {
+    id: 'vidisha',
+    name: 'Vidisha / Besnagar',
+    coordinates: [77.81, 23.53],
+    type: 'cultural_center',
+    startYear: -300,
+    endYear: 300,
+    description:
+      'A central Indian center near Sanchi. The Heliodorus pillar records a Greek ambassador from Taxila dedicating a column to Vasudeva around the late second century BCE.',
+    associatedEras: ['maurya-gupta'],
+    associatedCultures: ['Shunga', 'Indo-Greek', 'Early Bhagavata'],
+    importance: 3,
+    modernName: 'Vidisha, Madhya Pradesh, India',
+    modernLegacy:
+      'The inscription is unusually direct evidence of cross-cultural religious participation, though it cannot reveal the ambassador’s entire identity or motives.',
+  },
+  {
+    id: 'kizil',
+    name: 'Kizil Caves',
+    coordinates: [82.43, 41.78],
+    type: 'monastery',
+    startYear: 300,
+    endYear: 800,
+    description:
+      'Buddhist cave complexes whose murals combine Gandharan, Indo-Iranian, Sogdian, Sasanian, and Chinese elements along Silk Road networks.',
+    associatedEras: ['maurya-gupta', 'medieval-islamic'],
+    associatedCultures: ['Buddhist', 'Tocharian', 'Central Asian'],
+    importance: 2,
+    modernName: 'Xinjiang, China',
+    modernLegacy:
+      'The caves show cultural selection: travelers and workshops recombined portable techniques, pigments, costumes, and iconographies rather than copying a single source.',
+  },
+  {
+    id: 'angkor',
+    name: 'Angkor',
+    coordinates: [103.87, 13.41],
+    type: 'kingdom',
+    startYear: 800,
+    endYear: 1431,
+    description:
+      'Khmer imperial center where Sanskrit, Hindu, and Buddhist concepts were localized through Khmer kingship, language, architecture, and performance.',
+    associatedEras: ['medieval-islamic'],
+    associatedCultures: ['Khmer', 'Hindu', 'Buddhist'],
+    importance: 3,
+    modernName: 'Siem Reap Province, Cambodia',
+    modernLegacy:
+      'Ramayana traditions remain visible in Cambodian dance and visual culture; they are Khmer works, not passive replicas of Indian originals.',
+  },
+  {
+    id: 'central-java',
+    name: 'Central Java',
+    coordinates: [110.49, -7.75],
+    type: 'cultural_center',
+    startYear: 700,
+    endYear: 1500,
+    description:
+      'A center of Javanese Hindu-Buddhist literature, performance, and architecture, including Borobudur, Prambanan, and localized epic traditions.',
+    associatedEras: ['medieval-islamic'],
+    associatedCultures: ['Javanese', 'Sailendra', 'Mataram'],
+    importance: 3,
+    modernName: 'Central Java, Indonesia',
+    modernLegacy:
+      'Wayang performance turns epic material into an open repertoire with local characters, ethics, humor, and political commentary.',
+  },
+  {
+    id: 'ctesiphon',
+    name: 'Sasanian Translation Court',
+    coordinates: [44.58, 33.09],
+    type: 'cultural_center',
+    startYear: 500,
+    endYear: 650,
+    description:
+      'A Persianate courtly setting associated with the Middle Persian translation stage of the Panchatantra tradition under Khosrow I.',
+    associatedEras: ['maurya-gupta'],
+    associatedCultures: ['Sasanian', 'Middle Persian'],
+    importance: 2,
+    modernName: 'Near Baghdad, Iraq',
+    modernLegacy:
+      'The lost Middle Persian version mattered because its Arabic descendants became new literary works with their own politics, illustrations, and afterlives.',
+  },
+  {
+    id: 'baghdad',
+    name: 'Abbasid Baghdad',
+    coordinates: [44.36, 33.32],
+    type: 'cultural_center',
+    startYear: 750,
+    endYear: 1258,
+    description:
+      'A multilingual translation and scholarly center connecting Greek, Persian, Syriac, and Sanskrit knowledge and narrative traditions.',
+    associatedEras: ['medieval-islamic'],
+    associatedCultures: ['Abbasid', 'Arabic', 'Persianate'],
+    importance: 3,
+    modernName: 'Baghdad, Iraq',
+    modernLegacy:
+      'Translation here was transformation: authors such as Ibn al-Muqaffaʿ remade inherited material for Arabic adab and political ethics.',
+  },
+  {
+    id: 'toledo',
+    name: 'Toledo',
+    coordinates: [-4.03, 39.86],
+    type: 'cultural_center',
+    startYear: 1050,
+    endYear: 1300,
+    description:
+      'One of several Iberian translation environments through which Arabic scientific and narrative works entered Latin and vernacular European traditions.',
+    associatedEras: ['medieval-islamic'],
+    associatedCultures: ['Andalusi', 'Latin', 'Castilian', 'Jewish'],
+    importance: 2,
+    modernName: 'Toledo, Spain',
+    modernLegacy:
+      'Its multilingual history warns against national ownership models: texts often moved through teams, intermediaries, and multiple languages.',
+  },
+  {
+    id: 'mount-athos',
+    name: 'Mount Athos',
+    coordinates: [24.33, 40.16],
+    type: 'monastery',
+    startYear: 900,
+    endYear: 1400,
+    description:
+      'A monastic translation environment associated with the Greek Christian version of Barlaam and Josaphat, adapted through Georgian from a Buddhist-life narrative.',
+    associatedEras: ['medieval-islamic'],
+    associatedCultures: ['Georgian', 'Byzantine Greek', 'Christian'],
+    importance: 2,
+    modernName: 'Mount Athos, Greece',
+    modernLegacy:
+      'The Buddha-to-saint route is among the clearest demonstrations that narrative structures can cross religions while being radically reinterpreted.',
+  },
+  {
+    id: 'alexandria',
+    name: 'Hellenistic Alexandria',
+    coordinates: [29.92, 31.2],
+    type: 'cultural_center',
+    startYear: -300,
+    endYear: 650,
+    description:
+      'A major Hellenistic and Roman center for astronomy, astrology, mathematics, and textual scholarship in a wider eastern Mediterranean network.',
+    associatedEras: ['maurya-gupta'],
+    associatedCultures: ['Greek', 'Egyptian', 'Roman'],
+    importance: 3,
+    modernName: 'Alexandria, Egypt',
+    modernLegacy:
+      'Astrological systems traveled through layered Greek, Egyptian, Persian, and Indian exchanges; no single civilization carried the whole system alone.',
+  },
+  {
+    id: 'rome',
+    name: 'Rome',
+    coordinates: [12.5, 41.9],
+    type: 'cultural_center',
+    startYear: -500,
+    endYear: 2025,
+    description:
+      'Roman writers, artists, rituals, and schools translated and reframed Greek myth, creating Latin forms that later European traditions often received as "classical."',
+    associatedEras: ['maurya-gupta', 'broadcast-digital'],
+    associatedCultures: ['Roman', 'Latin', 'Christian'],
+    importance: 3,
+    modernName: 'Rome, Italy',
+    modernLegacy:
+      'Ovid, Virgil, imperial art, and later Christian reinterpretation profoundly shaped which Greek stories reached medieval and modern audiences.',
+  },
+  {
+    id: 'florence',
+    name: 'Renaissance Florence',
+    coordinates: [11.25, 43.77],
+    type: 'cultural_center',
+    startYear: 1300,
+    endYear: 1600,
+    description:
+      'A major center in the selective revival and visual reinvention of Greco-Roman myth within humanist, courtly, Christian, and artistic programs.',
+    associatedEras: ['medieval-islamic', 'mughal-maritime'],
+    associatedCultures: ['Italian Renaissance', 'Humanist'],
+    importance: 2,
+    modernName: 'Florence, Italy',
+    modernLegacy:
+      'Renaissance classicism was an early-modern reconstruction mediated by manuscripts, patrons, collectors, and contemporary politics.',
+  },
+  {
+    id: 'paris',
+    name: 'Paris Translation Networks',
+    coordinates: [2.35, 48.86],
+    type: 'cultural_center',
+    startYear: 1650,
+    endYear: 1900,
+    description:
+      'A node in Persian–Latin–French and Sanskrit–European translation, Orientalist scholarship, salons, museums, and comparative religion.',
+    associatedEras: ['mughal-maritime', 'colonial-print'],
+    associatedCultures: ['French', 'Persianate studies', 'European Indology'],
+    importance: 2,
+    modernName: 'Paris, France',
+    modernLegacy:
+      'European access was often mediated and colonial; translations generated new philosophy while flattening or misclassifying living traditions.',
+  },
+  {
+    id: 'weimar',
+    name: 'Weimar / German Reception',
+    coordinates: [11.33, 50.98],
+    type: 'cultural_center',
+    startYear: 1780,
+    endYear: 1900,
+    description:
+      'A node for Romanticism, comparative philology, and philosophical encounters with Persian and Indian texts, including Schopenhauer’s reading of the Latin Oupnek’hat.',
+    associatedEras: ['colonial-print'],
+    associatedCultures: ['German Romantic', 'European Indology'],
+    importance: 2,
+    modernName: 'Weimar, Germany',
+    modernLegacy:
+      'Ideas from Indian texts entered European philosophy through selective translations and pre-existing European debates, not as unfiltered transfer.',
+  },
+  {
+    id: 'concord',
+    name: 'Concord',
+    coordinates: [-71.35, 42.46],
+    type: 'cultural_center',
+    startYear: 1830,
+    endYear: 1900,
+    description:
+      'Ralph Waldo Emerson, Henry David Thoreau, and other Transcendentalists incorporated translated Asian texts into a distinctly American literary and philosophical project.',
+    associatedEras: ['colonial-print'],
+    associatedCultures: ['American Transcendentalist'],
+    importance: 2,
+    modernName: 'Concord, Massachusetts, USA',
+    modernLegacy:
+      'Their reception helped normalize a global philosophical canon while also abstracting traditions from ritual, language, and colonial context.',
+  },
+  {
+    id: 'global-media',
+    name: 'Global Screen & Network Culture',
+    coordinates: [-20.0, 20.0],
+    type: 'region',
+    startYear: 1948,
+    endYear: 2025,
+    description:
+      'A deliberately non-national node for television, cinema, comics, games, diaspora performance, streaming, fandom, and social media.',
+    associatedEras: ['broadcast-digital'],
+    associatedCultures: ['Global media', 'Diaspora', 'Popular culture'],
+    importance: 3,
+    modernLegacy:
+      'Modern "mythology" is produced by circulation: canon formation, adaptation, identity politics, intellectual property, algorithms, and fan participation.',
+  },
 ];
 
 export const NODE_MAP = new Map(NODES.map(n => [n.id, n]));
