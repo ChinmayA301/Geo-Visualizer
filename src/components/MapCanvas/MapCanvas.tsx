@@ -1,58 +1,76 @@
 import { useMemo, useState } from 'react';
-import Map, { NavigationControl } from 'react-map-gl/maplibre';
 import DeckGL from '@deck.gl/react';
-import { ScatterplotLayer, PathLayer } from '@deck.gl/layers';
-import { MapViewState } from '@deck.gl/core';
+import { PathLayer, ScatterplotLayer, TextLayer } from '@deck.gl/layers';
+import type { MapViewState } from '@deck.gl/core';
+import Map, { NavigationControl } from 'react-map-gl/maplibre';
 import 'maplibre-gl/dist/maplibre-gl.css';
 
-import { useAppStore } from '../../store/useAppStore';
-import { NODES } from '../../data/nodes';
-import { THREADS } from '../../data/threads';
 import { CATEGORY_MAP } from '../../data/categories';
-import { NODE_MAP } from '../../data/nodes';
-import { useFilteredData, VisibleNode, VisibleThread } from '../../hooks/useFilteredData';
-import { useAnimationFrame } from '../../hooks/useAnimationFrame';
 import { TIME_RANGE } from '../../data/eras';
+import { NODES, NODE_MAP } from '../../data/nodes';
+import { ORIGINS_CHAPTERS, ORIGINS_NODE_MAP, ORIGINS_ROUTE_MAP } from '../../data/origins';
+import { ORIGINS_ROUTE_COLORS } from '../../data/originsVisuals';
+import { THREADS } from '../../data/threads';
+import { useAnimationFrame } from '../../hooks/useAnimationFrame';
+import { useFilteredData, type VisibleNode, type VisibleThread } from '../../hooks/useFilteredData';
+import { useAppStore } from '../../store/useAppStore';
+import type { OriginsNode, OriginsRoute, OriginsRouteKind } from '../../types';
 import { MapTooltip } from './MapTooltip';
 import './MapCanvas.css';
 
-const MAP_STYLE =
-  'https://tiles.openfreemap.org/styles/dark';
+const MAP_STYLE = 'https://tiles.openfreemap.org/styles/dark';
 
+const ORIGINS_NODE_COLORS: Record<OriginsNode['kind'], [number, number, number]> = {
+  fossil_site: [213, 154, 112],
+  contact_zone: [177, 112, 207],
+  population_hub: [69, 187, 169],
+  farming_center: [223, 170, 62],
+  urban_center: [217, 93, 87],
+  steppe_center: [91, 158, 214],
+};
+
+type OriginsRouteWithPath = OriginsRoute & { path: [number, number][] };
+type TooltipInfo = {
+  x: number;
+  y: number;
+  text: string;
+  subtext?: string;
+  mode: 'culture' | 'origins';
+  chapterIndex?: number;
+};
+
+/** One persistent WebGL surface serves both modules, avoiding context races on mode changes and resize. */
 export function MapCanvas() {
-  const [tooltipInfo, setTooltipInfo] = useState<{
-    x: number;
-    y: number;
-    text: string;
-    subtext?: string;
-  } | null>(null);
+  const [tooltipInfo, setTooltipInfo] = useState<TooltipInfo | null>(null);
 
-  const currentYear = useAppStore((s) => s.currentYear);
-  const setCurrentYear = useAppStore((s) => s.setCurrentYear);
-  const activeCategories = useAppStore((s) => s.activeCategories);
-  const isPlaying = useAppStore((s) => s.isPlaying);
-  const playbackSpeed = useAppStore((s) => s.playbackSpeed);
-  const selectNode = useAppStore((s) => s.selectNode);
-  const selectThread = useAppStore((s) => s.selectThread);
-  const setPlaying = useAppStore((s) => s.setPlaying);
-  const hoveredNodeId = useAppStore((s) => s.hoveredNodeId);
-  const setHoveredNodeId = useAppStore((s) => s.setHoveredNodeId);
-  const setHoveredThreadId = useAppStore((s) => s.setHoveredThreadId);
-  const viewState = useAppStore((s) => s.mapViewState);
-  const setMapViewState = useAppStore((s) => s.setMapViewState);
+  const appMode = useAppStore((state) => state.appMode);
+  const currentYear = useAppStore((state) => state.currentYear);
+  const setCurrentYear = useAppStore((state) => state.setCurrentYear);
+  const activeCategories = useAppStore((state) => state.activeCategories);
+  const isPlaying = useAppStore((state) => state.isPlaying);
+  const playbackSpeed = useAppStore((state) => state.playbackSpeed);
+  const selectNode = useAppStore((state) => state.selectNode);
+  const selectThread = useAppStore((state) => state.selectThread);
+  const setPlaying = useAppStore((state) => state.setPlaying);
+  const hoveredNodeId = useAppStore((state) => state.hoveredNodeId);
+  const setHoveredNodeId = useAppStore((state) => state.setHoveredNodeId);
+  const setHoveredThreadId = useAppStore((state) => state.setHoveredThreadId);
+  const cultureViewState = useAppStore((state) => state.mapViewState);
+  const setCultureViewState = useAppStore((state) => state.setMapViewState);
 
-  const { visibleNodes, visibleThreads } = useFilteredData(
-    NODES,
-    THREADS,
-    currentYear,
-    activeCategories
-  );
+  const chapterIndex = useAppStore((state) => state.originsChapterIndex);
+  const originsViewState = useAppStore((state) => state.originsViewState);
+  const setOriginsViewState = useAppStore((state) => state.setOriginsViewState);
+  const selectOriginsNode = useAppStore((state) => state.selectOriginsNode);
+  const selectOriginsRoute = useAppStore((state) => state.selectOriginsRoute);
+  const selectedOriginsNode = useAppStore((state) => state.selectedOriginsNode);
+  const selectedOriginsRoute = useAppStore((state) => state.selectedOriginsRoute);
 
-  // ─── Playback loop ─────────────────────────────────────────
+  const { visibleNodes, visibleThreads } = useFilteredData(NODES, THREADS, currentYear, activeCategories);
+
   useAnimationFrame(
     (deltaMs: number) => {
-      const deltaYears = (deltaMs / 1000) * playbackSpeed;
-      const next = currentYear + deltaYears;
+      const next = currentYear + (deltaMs / 1000) * playbackSpeed;
       if (next > TIME_RANGE.max) {
         setCurrentYear(TIME_RANGE.min);
         setPlaying(false);
@@ -60,204 +78,310 @@ export function MapCanvas() {
         setCurrentYear(next);
       }
     },
-    isPlaying
+    isPlaying && appMode === 'culture'
   );
 
-  // ─── Build path data for threads ──────────────────────────
-  const threadPaths = useMemo(() => {
-    return visibleThreads.map((thread: VisibleThread) => {
-      const sourceNode = NODE_MAP.get(thread.source);
-      const targetNode = NODE_MAP.get(thread.target);
-      if (!sourceNode || !targetNode) return null;
+  const cultureThreadPaths = useMemo(() => visibleThreads.map((thread: VisibleThread) => {
+    const sourceNode = NODE_MAP.get(thread.source);
+    const targetNode = NODE_MAP.get(thread.target);
+    if (!sourceNode || !targetNode) return null;
+    return {
+      ...thread,
+      path: [sourceNode.coordinates, ...(thread.waypoints || []), targetNode.coordinates] as [number, number][],
+    };
+  }).filter(Boolean) as (VisibleThread & { path: [number, number][] })[], [visibleThreads]);
 
-      const path: [number, number][] = [
-        sourceNode.coordinates,
-        ...(thread.waypoints || []),
-        targetNode.coordinates,
-      ];
-
-      return {
-        ...thread,
-        path,
-      };
-    }).filter(Boolean) as (VisibleThread & { path: [number, number][] })[];
-  }, [visibleThreads]);
-
-  // ─── Deck.gl layers ───────────────────────────────────────
-  const layers = useMemo(() => {
-    // Glow layer (wider, less opaque) behind routes
-    const threadGlowLayer = new PathLayer({
+  const cultureLayers = useMemo(() => {
+    const threadGlowLayer = new PathLayer<(VisibleThread & { path: [number, number][] })>({
       id: 'thread-glow-layer',
-      data: threadPaths,
-      getPath: (d) => d.path,
-      getColor: (d) => {
-        const meta = CATEGORY_MAP.get(d.category);
-        const rgb = meta?.rgbColor || [255, 255, 255];
-        return [...rgb, Math.floor(d.opacity * 50)] as [number, number, number, number];
+      visible: appMode === 'culture',
+      data: cultureThreadPaths,
+      getPath: (item) => item.path,
+      getColor: (item) => {
+        const rgb = CATEGORY_MAP.get(item.category)?.rgbColor || [255, 255, 255];
+        return [...rgb, Math.floor(item.opacity * 50)] as [number, number, number, number];
       },
-      getWidth: (d) => (d.importance * 6 + 8),
-      widthUnits: 'pixels' as const,
+      getWidth: (item) => item.importance * 6 + 8,
+      widthUnits: 'pixels',
       capRounded: true,
       jointRounded: true,
-      updateTriggers: {
-        getColor: [currentYear],
-        getWidth: [currentYear],
-      },
+      updateTriggers: { getColor: [currentYear], getWidth: [currentYear] },
     });
 
-    // Main route lines
-    const threadLayer = new PathLayer({
+    const threadLayer = new PathLayer<(VisibleThread & { path: [number, number][] })>({
       id: 'thread-layer',
-      data: threadPaths,
-      getPath: (d) => d.path,
-      getColor: (d) => {
-        const meta = CATEGORY_MAP.get(d.category);
-        const rgb = meta?.rgbColor || [255, 255, 255];
-        return [...rgb, Math.floor(d.opacity * 200)] as [number, number, number, number];
+      visible: appMode === 'culture',
+      data: cultureThreadPaths,
+      getPath: (item) => item.path,
+      getColor: (item) => {
+        const rgb = CATEGORY_MAP.get(item.category)?.rgbColor || [255, 255, 255];
+        return [...rgb, Math.floor(item.opacity * 200)] as [number, number, number, number];
       },
-      getWidth: (d) => (d.importance * 2 + 1),
-      widthUnits: 'pixels' as const,
+      getWidth: (item) => item.importance * 2 + 1,
+      widthUnits: 'pixels',
       capRounded: true,
       jointRounded: true,
       pickable: true,
       autoHighlight: true,
       highlightColor: [255, 255, 255, 80],
-      updateTriggers: {
-        getColor: [currentYear],
-      },
+      updateTriggers: { getColor: [currentYear] },
       onClick: ({ object }) => {
+        setTooltipInfo(null);
         if (object) selectThread(object);
       },
       onHover: ({ object, x, y }) => {
-        if (object) {
-          setTooltipInfo({
-            x,
-            y,
-            text: object.title,
-            subtext: `${formatYear(object.startYear)} — ${formatYear(object.endYear)}`,
-          });
-          setHoveredThreadId(object.id);
-        } else {
-          setTooltipInfo(null);
-          setHoveredThreadId(null);
-        }
+        setTooltipInfo(object ? {
+          x, y, mode: 'culture', text: object.title,
+          subtext: `${formatYear(object.startYear)} — ${formatYear(object.endYear)}`,
+        } : null);
+        setHoveredThreadId(object?.id ?? null);
       },
     });
 
-    // Node glow layer (outer pulse)
     const nodeGlowLayer = new ScatterplotLayer<VisibleNode>({
       id: 'node-glow-layer',
+      visible: appMode === 'culture',
       data: visibleNodes,
-      getPosition: (d) => d.coordinates,
-      getRadius: (d) => {
-        const base = d.importance * 5 + 6;
-        return d.id === hoveredNodeId ? base + 6 : base + 3;
-      },
-      getFillColor: (d) => {
-        return [255, 220, 150, Math.floor(d.opacity * 40)] as [number, number, number, number];
-      },
-      radiusUnits: 'pixels' as const,
-      updateTriggers: {
-        getRadius: [hoveredNodeId, currentYear],
-        getFillColor: [currentYear],
-      },
+      getPosition: (item) => item.coordinates,
+      getRadius: (item) => item.importance * 5 + (item.id === hoveredNodeId ? 12 : 9),
+      getFillColor: (item) => [255, 220, 150, Math.floor(item.opacity * 40)],
+      radiusUnits: 'pixels',
+      updateTriggers: { getRadius: [hoveredNodeId, currentYear], getFillColor: [currentYear] },
     });
 
-    // Node layer
     const nodeLayer = new ScatterplotLayer<VisibleNode>({
       id: 'node-layer',
+      visible: appMode === 'culture',
       data: visibleNodes,
-      getPosition: (d) => d.coordinates,
-      getRadius: (d) => {
-        const base = d.importance * 3 + 3;
-        return d.id === hoveredNodeId ? base + 2 : base;
+      getPosition: (item) => item.coordinates,
+      getRadius: (item) => item.importance * 3 + (item.id === hoveredNodeId ? 5 : 3),
+      getFillColor: (item) => {
+        const alpha = Math.floor(item.opacity * 240);
+        if (item.type === 'monastery') return [163, 107, 214, alpha];
+        if (item.type === 'port') return [46, 156, 224, alpha];
+        if (item.type === 'trade_hub') return [235, 172, 35, alpha];
+        if (item.type === 'kingdom') return [215, 59, 59, alpha];
+        return [230, 210, 180, alpha];
       },
-      getFillColor: (d) => {
-        const alpha = Math.floor(d.opacity * 240);
-        if (d.type === 'monastery') return [163, 107, 214, alpha];
-        if (d.type === 'port') return [46, 156, 224, alpha];
-        if (d.type === 'trade_hub') return [235, 172, 35, alpha];
-        if (d.type === 'kingdom') return [215, 59, 59, alpha];
-        return [230, 210, 180, alpha]; // default warm
-      },
-      radiusUnits: 'pixels' as const,
+      radiusUnits: 'pixels',
       pickable: true,
       autoHighlight: true,
       highlightColor: [255, 255, 255, 80],
-      updateTriggers: {
-        getRadius: [hoveredNodeId, currentYear],
-        getFillColor: [currentYear],
-      },
+      updateTriggers: { getRadius: [hoveredNodeId, currentYear], getFillColor: [currentYear] },
       onClick: ({ object }) => {
+        setTooltipInfo(null);
         if (object) selectNode(object);
       },
       onHover: ({ object, x, y }) => {
-        if (object) {
-          setTooltipInfo({
-            x,
-            y,
-            text: object.name,
-            subtext: `${object.type} · ${formatYear(object.startYear)} — ${formatYear(object.endYear)}`,
-          });
-          setHoveredNodeId(object.id);
-        } else {
-          setTooltipInfo(null);
-          setHoveredNodeId(null);
-        }
+        setTooltipInfo(object ? {
+          x, y, mode: 'culture', text: object.name,
+          subtext: `${object.type} · ${formatYear(object.startYear)} — ${formatYear(object.endYear)}`,
+        } : null);
+        setHoveredNodeId(object?.id ?? null);
       },
     });
 
     return [threadGlowLayer, threadLayer, nodeGlowLayer, nodeLayer];
-  }, [
-    threadPaths,
-    visibleNodes,
-    currentYear,
-    hoveredNodeId,
-    selectNode,
-    selectThread,
-    setHoveredNodeId,
-    setHoveredThreadId,
-  ]);
+  }, [appMode, cultureThreadPaths, currentYear, hoveredNodeId, selectNode, selectThread, setHoveredNodeId, setHoveredThreadId, visibleNodes]);
+
+  const originsChapter = ORIGINS_CHAPTERS[chapterIndex];
+  const originsNodes = useMemo(
+    () => originsChapter.nodeIds.map((id) => ORIGINS_NODE_MAP.get(id)).filter(Boolean) as OriginsNode[],
+    [originsChapter]
+  );
+  const originsRoutes = useMemo(
+    () => originsChapter.routeIds.map((id) => ORIGINS_ROUTE_MAP.get(id)).filter(Boolean)
+      .map((route) => ({ ...route, path: buildOriginsPath(route as OriginsRoute) })) as OriginsRouteWithPath[],
+    [originsChapter]
+  );
+
+  const originsLayers = useMemo(() => {
+    const routeGlow = new PathLayer<OriginsRouteWithPath>({
+      id: `origins-route-glow-${originsChapter.id}`,
+      visible: appMode === 'origins',
+      data: originsRoutes,
+      getPath: (route) => route.path,
+      getColor: (route) => [...ORIGINS_ROUTE_COLORS[route.kind], route.id === selectedOriginsRoute?.id ? 105 : 42],
+      getWidth: (route) => route.id === selectedOriginsRoute?.id ? 15 : 10,
+      widthUnits: 'pixels',
+      capRounded: true,
+      jointRounded: true,
+    });
+
+    const routeLayer = new PathLayer<OriginsRouteWithPath>({
+      id: `origins-routes-${originsChapter.id}`,
+      visible: appMode === 'origins',
+      data: originsRoutes,
+      getPath: (route) => route.path,
+      getColor: (route) => [...ORIGINS_ROUTE_COLORS[route.kind], route.evidenceLevel === 'contested' ? 135 : 220],
+      getWidth: (route) => route.id === selectedOriginsRoute?.id ? 5 : 3,
+      widthUnits: 'pixels',
+      capRounded: true,
+      jointRounded: true,
+      pickable: true,
+      autoHighlight: true,
+      highlightColor: [255, 255, 255, 80],
+      onClick: ({ object }) => {
+        setTooltipInfo(null);
+        if (object) selectOriginsRoute(object);
+      },
+      onHover: ({ object, x, y }) => setTooltipInfo(object ? {
+        x, y, mode: 'origins', chapterIndex, text: object.title,
+        subtext: `${evidenceLabel(object.evidenceLevel)} · ${routeKindLabel(object.kind)}`,
+      } : null),
+      updateTriggers: { getWidth: [selectedOriginsRoute?.id] },
+    });
+
+    const nodeGlow = new ScatterplotLayer<OriginsNode>({
+      id: `origins-node-glow-${originsChapter.id}`,
+      visible: appMode === 'origins',
+      data: originsNodes,
+      getPosition: (node) => node.coordinates,
+      getRadius: (node) => node.id === selectedOriginsNode?.id ? 18 : 12,
+      getFillColor: (node) => [...ORIGINS_NODE_COLORS[node.kind], node.id === selectedOriginsNode?.id ? 85 : 40],
+      radiusUnits: 'pixels',
+      updateTriggers: { getRadius: [selectedOriginsNode?.id], getFillColor: [selectedOriginsNode?.id] },
+    });
+
+    const nodeLayer = new ScatterplotLayer<OriginsNode>({
+      id: `origins-nodes-${originsChapter.id}`,
+      visible: appMode === 'origins',
+      data: originsNodes,
+      getPosition: (node) => node.coordinates,
+      getRadius: (node) => node.id === selectedOriginsNode?.id ? 8 : 6,
+      getFillColor: (node) => [...ORIGINS_NODE_COLORS[node.kind], 245],
+      getLineColor: [244, 237, 218, 170],
+      getLineWidth: 1,
+      stroked: true,
+      radiusUnits: 'pixels',
+      lineWidthUnits: 'pixels',
+      pickable: true,
+      autoHighlight: true,
+      highlightColor: [255, 255, 255, 75],
+      onClick: ({ object }) => {
+        setTooltipInfo(null);
+        if (object) selectOriginsNode(object);
+      },
+      onHover: ({ object, x, y }) => setTooltipInfo(object ? {
+        x, y, mode: 'origins', chapterIndex, text: object.name,
+        subtext: `${originsNodeKindLabel(object.kind)} · ${evidenceLabel(object.evidenceLevel)}`,
+      } : null),
+      updateTriggers: { getRadius: [selectedOriginsNode?.id] },
+    });
+
+    const labels = new TextLayer<OriginsNode>({
+      id: `origins-labels-${originsChapter.id}`,
+      visible: appMode === 'origins',
+      data: originsNodes,
+      getPosition: (node) => node.coordinates,
+      getText: (node) => SHORT_LABELS[node.id] ?? node.name,
+      getColor: [229, 224, 210, 210],
+      getSize: 11,
+      getPixelOffset: (node) => originsLabelOffset(node.id),
+      getTextAnchor: 'middle',
+      getAlignmentBaseline: 'bottom',
+      fontFamily: 'Inter, sans-serif', // Established project typeface; retained for visual continuity.
+      fontWeight: 600,
+      fontSettings: { sdf: true },
+      outlineWidth: 3,
+      outlineColor: [8, 12, 19, 220],
+      sizeUnits: 'pixels',
+      pickable: false,
+    });
+
+    return [routeGlow, routeLayer, nodeGlow, nodeLayer, labels];
+  }, [appMode, chapterIndex, originsChapter.id, originsNodes, originsRoutes, selectOriginsNode, selectOriginsRoute, selectedOriginsNode?.id, selectedOriginsRoute?.id]);
+
+  const viewState = appMode === 'culture' ? cultureViewState : originsViewState;
+  const layers = [...cultureLayers, ...originsLayers];
+  const visibleTooltip = tooltipInfo?.mode === appMode &&
+    (appMode === 'culture' || tooltipInfo.chapterIndex === chapterIndex) ? tooltipInfo : null;
 
   return (
     <div className="map-canvas">
       <DeckGL
         viewState={viewState}
-        onViewStateChange={(params) => {
-          const next = params.viewState as MapViewState;
-          setMapViewState({
+        controller
+        layers={layers}
+        getCursor={({ isHovering }) => isHovering ? 'pointer' : 'grab'}
+        onViewStateChange={({ viewState: nextView }) => {
+          const next = nextView as MapViewState;
+          const normalized = {
             longitude: next.longitude,
             latitude: next.latitude,
             zoom: next.zoom,
             pitch: next.pitch ?? 0,
             bearing: next.bearing ?? 0,
             transitionDuration: undefined,
-          });
+          };
+          if (appMode === 'culture') setCultureViewState(normalized);
+          else setOriginsViewState(normalized);
         }}
-        controller={true}
-        layers={layers}
-        getCursor={({ isHovering }) => (isHovering ? 'pointer' : 'grab')}
       >
-        <Map
-          mapStyle={MAP_STYLE}
-          attributionControl={false}
-        >
+        <Map mapStyle={MAP_STYLE} attributionControl={false}>
           <NavigationControl position="top-right" showCompass={false} />
         </Map>
       </DeckGL>
-      {tooltipInfo && (
-        <MapTooltip
-          x={tooltipInfo.x}
-          y={tooltipInfo.y}
-          text={tooltipInfo.text}
-          subtext={tooltipInfo.subtext}
-        />
-      )}
+      {visibleTooltip && <MapTooltip {...visibleTooltip} />}
     </div>
   );
 }
 
-function formatYear(year: number): string {
-  if (year < 0) return `${Math.abs(year)} BCE`;
-  return `${year} CE`;
+function buildOriginsPath(route: OriginsRoute): [number, number][] {
+  const source = ORIGINS_NODE_MAP.get(route.source);
+  const target = ORIGINS_NODE_MAP.get(route.target);
+  if (!source || !target) return [];
+  const points = [source.coordinates, ...(route.waypoints ?? []), target.coordinates];
+  return points.reduce<[number, number][]>((unwrapped, point) => {
+    if (unwrapped.length === 0) return [[...point]];
+    const previousLongitude = unwrapped[unwrapped.length - 1][0];
+    let longitude = point[0];
+    while (longitude - previousLongitude > 180) longitude -= 360;
+    while (longitude - previousLongitude < -180) longitude += 360;
+    unwrapped.push([longitude, point[1]]);
+    return unwrapped;
+  }, []);
+}
+
+function formatYear(year: number) {
+  return year < 0 ? `${Math.abs(year)} BCE` : `${year} CE`;
+}
+
+function evidenceLabel(level: OriginsNode['evidenceLevel']) {
+  return level === 'strong' ? 'Strong evidence' : level === 'moderate' ? 'Moderate evidence' : 'Contested model';
+}
+
+function originsNodeKindLabel(kind: OriginsNode['kind']) {
+  return ({
+    fossil_site: 'Fossil site', contact_zone: 'Contact zone', population_hub: 'Population region',
+    farming_center: 'Food-production center', urban_center: 'Early urban world', steppe_center: 'Steppe network',
+  })[kind];
+}
+
+function routeKindLabel(kind: OriginsRouteKind) {
+  return ({
+    sapiens_dispersal: 'Dispersal model', archaic_admixture: 'Archaic admixture', food_transition: 'Food-system exchange',
+    population_interaction: 'Population interaction', language_model: 'Language dispersal model', urban_network: 'Urban exchange',
+  })[kind];
+}
+
+const SHORT_LABELS: Record<string, string> = {
+  'southern-africa-network': 'Southern Africa', 'levant-gateway': 'Southwest Asian gateway',
+  'neanderthal-range': 'Neanderthal Eurasia', 'south-asia-corridor': 'South Asian corridor',
+  'sunda-wallacea': 'Sunda–Wallacea', 'east-asia': 'East Asian networks', 'north-america': 'North American dispersal',
+  'mesoamerica-people': 'Mesoamerica', 'south-america-people': 'South America', 'fertile-crescent': 'Fertile Crescent',
+  'zagros': 'Zagros', 'west-sahara-sahel': 'West Sahara–Sahel', 'mehrgarh': 'Mehrgarh', 'south-deccan': 'South Deccan',
+  'yellow-river': 'Yellow River', 'yangtze-river': 'Yangtze', 'balsas-maize': 'Balsas maize',
+  'southwest-ecuador': 'SW Ecuador', 'northern-peru': 'Northern Peru', 'uruk': 'Uruk / Sumer',
+  'early-egypt': 'Early Egypt', 'indus-cities': 'Indus cities', 'caral-supe': 'Caral–Supe',
+  'erltou-shang': 'Erlitou / Shang', 'lower-volga': 'Caucasus–Lower Volga', 'corded-ware': 'Corded Ware',
+  'western-ie-branches': 'Western branch zones', 'sintashta': 'Sintashta networks', 'bmac': 'BMAC interface',
+  'iranian-branch-zone': 'Iranian branches', 'indo-aryan-zone': 'Indo-Aryan zone',
+};
+
+function originsLabelOffset(id: string): [number, number] {
+  if (id === 'early-egypt' || id === 'yangtze-river' || id === 'zagros') return [0, 10];
+  if (id === 'uruk' || id === 'fertile-crescent') return [-10, -17];
+  if (id === 'indus-cities' || id === 'mehrgarh') return [12, -16];
+  return [0, -14];
 }

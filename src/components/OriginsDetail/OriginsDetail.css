@@ -1,0 +1,162 @@
+.origins-detail {
+  position: fixed;
+  top: 112px;
+  right: 16px;
+  bottom: 112px;
+  z-index: 110;
+  width: 390px;
+  overflow-y: auto;
+  border: 1px solid hsla(27, 35%, 38%, 0.34);
+  border-radius: 16px;
+  background: hsla(220, 28%, 8%, 0.96);
+  backdrop-filter: blur(24px);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48);
+  animation: slideInRight 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.origins-detail__close {
+  position: sticky;
+  top: 12px;
+  z-index: 2;
+  display: grid;
+  float: right;
+  width: 30px;
+  height: 30px;
+  margin: 12px 12px 0 0;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: hsl(220, 18%, 14%);
+  color: hsl(45, 9%, 65%);
+  cursor: pointer;
+}
+
+.origins-detail__close:hover { color: var(--text-primary); border-color: hsl(220, 10%, 42%); }
+.origins-detail__close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.origins-detail__content { padding: 24px 22px 26px; }
+
+.origins-detail__label {
+  margin-bottom: 8px;
+  color: hsl(27, 45%, 69%);
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 0.85px;
+  text-transform: uppercase;
+}
+
+.origins-detail h2 {
+  max-width: 26ch;
+  padding-right: 32px;
+  color: hsl(45, 23%, 94%);
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.origins-detail__period {
+  margin-top: 5px;
+  color: hsl(38, 72%, 66%);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.origins-detail__evidence,
+.origins-detail__agriculture {
+  display: inline-block;
+  margin-top: 11px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: hsl(220, 18%, 15%);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.origins-detail__evidence--strong { color: hsl(153, 52%, 65%); }
+.origins-detail__evidence--moderate { color: hsl(44, 72%, 67%); }
+.origins-detail__evidence--contested { color: hsl(21, 78%, 68%); }
+.origins-detail__agriculture { margin-left: 6px; color: hsl(38, 62%, 69%); }
+
+.origins-detail__lead {
+  margin-top: 18px;
+  color: hsl(45, 15%, 78%);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.58;
+}
+
+.origins-detail__body {
+  margin-top: 10px;
+  color: hsl(45, 9%, 65%);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.origins-detail__route {
+  display: grid;
+  grid-template-columns: 1fr 44px 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 10px;
+  background: hsl(220, 18%, 13%);
+  color: hsl(45, 13%, 74%);
+  font-size: 10px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.origins-detail__route svg { width: 100%; height: 12px; fill: none; stroke: hsl(38, 70%, 65%); stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+
+.origins-detail__caution,
+.origins-detail__sources {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.origins-detail__caution h3,
+.origins-detail__sources h3 {
+  margin-bottom: 8px;
+  color: hsl(220, 9%, 56%);
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+}
+
+.origins-detail__caution h3 { color: hsl(21, 55%, 66%); }
+.origins-detail__caution p { color: hsl(27, 19%, 69%); font-size: 12px; line-height: 1.58; }
+.origins-detail__sources { display: flex; flex-direction: column; gap: 3px; }
+
+.origins-detail__sources a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  border-radius: 7px;
+  color: hsl(45, 11%, 69%);
+  text-decoration: none;
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+
+.origins-detail__sources a:hover { color: var(--text-primary); background: hsl(220, 18%, 14%); }
+.origins-detail__sources a span:first-child { color: hsl(38, 47%, 72%); font-size: 10px; font-weight: 600; }
+.origins-detail__sources a span:nth-child(2) { font-size: 11px; line-height: 1.4; }
+.origins-detail__sources small { color: hsl(220, 9%, 54%); font-size: 9px; }
+.origins-detail button:focus-visible,
+.origins-detail a:focus-visible { outline: 2px solid var(--text-accent); outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  .origins-detail {
+    top: 104px;
+    right: 8px;
+    bottom: 112px;
+    left: 8px;
+    width: auto;
+  }
+  .origins-detail__content { padding: 20px 18px; }
+}
+

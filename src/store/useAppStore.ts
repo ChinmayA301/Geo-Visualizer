@@ -1,7 +1,27 @@
 import { create } from 'zustand';
-import { Category, HistoricalNode, HistoricalThread } from '../types';
+import {
+  AppMode,
+  Category,
+  HistoricalNode,
+  HistoricalThread,
+  OriginsNode,
+  OriginsRoute,
+} from '../types';
+
+interface AppMapViewState {
+  longitude: number;
+  latitude: number;
+  zoom: number;
+  pitch: number;
+  bearing: number;
+  transitionDuration?: number;
+}
 
 interface AppState {
+  // ─── Module ────────────────────────────────────────────────
+  appMode: AppMode;
+  setAppMode: (mode: AppMode) => void;
+
   // ─── Time ──────────────────────────────────────────────────
   currentYear: number;
   setCurrentYear: (year: number) => void;
@@ -37,16 +57,22 @@ interface AppState {
   setDetailPanelOpen: (v: boolean) => void;
 
   // ─── Map focus ───────────────────────────────────────────────
-  mapViewState: {
-    longitude: number;
-    latitude: number;
-    zoom: number;
-    pitch: number;
-    bearing: number;
-    transitionDuration?: number;
-  };
-  setMapViewState: (viewState: AppState['mapViewState']) => void;
+  mapViewState: AppMapViewState;
+  setMapViewState: (viewState: AppMapViewState) => void;
   requestMapFocus: (longitude: number, latitude: number, zoom: number) => void;
+
+  // ─── Origins module ────────────────────────────────────────
+  originsChapterIndex: number;
+  setOriginsChapterIndex: (index: number) => void;
+  selectedOriginsNode: OriginsNode | null;
+  selectedOriginsRoute: OriginsRoute | null;
+  selectOriginsNode: (node: OriginsNode | null) => void;
+  selectOriginsRoute: (route: OriginsRoute | null) => void;
+  originsDetailOpen: boolean;
+  setOriginsDetailOpen: (open: boolean) => void;
+  originsViewState: AppMapViewState;
+  setOriginsViewState: (viewState: AppMapViewState) => void;
+  requestOriginsFocus: (longitude: number, latitude: number, zoom: number) => void;
 }
 
 const ALL_CATEGORIES = new Set<Category>([
@@ -61,6 +87,20 @@ const ALL_CATEGORIES = new Set<Category>([
 ]);
 
 export const useAppStore = create<AppState>((set) => ({
+  // Module
+  appMode: 'culture',
+  setAppMode: (appMode) =>
+    set({
+      appMode,
+      isPlaying: false,
+      detailPanelOpen: false,
+      originsDetailOpen: false,
+      selectedNode: null,
+      selectedThread: null,
+      selectedOriginsNode: null,
+      selectedOriginsRoute: null,
+    }),
+
   // Time
   currentYear: -2500,
   setCurrentYear: (year) => set({ currentYear: year }),
@@ -123,6 +163,49 @@ export const useAppStore = create<AppState>((set) => ({
         latitude,
         zoom,
         transitionDuration: 700,
+      },
+    })),
+
+  originsChapterIndex: 0,
+  setOriginsChapterIndex: (originsChapterIndex) =>
+    set({
+      originsChapterIndex,
+      selectedOriginsNode: null,
+      selectedOriginsRoute: null,
+      originsDetailOpen: false,
+    }),
+  selectedOriginsNode: null,
+  selectedOriginsRoute: null,
+  selectOriginsNode: (selectedOriginsNode) =>
+    set({
+      selectedOriginsNode,
+      selectedOriginsRoute: null,
+      originsDetailOpen: selectedOriginsNode !== null,
+    }),
+  selectOriginsRoute: (selectedOriginsRoute) =>
+    set({
+      selectedOriginsRoute,
+      selectedOriginsNode: null,
+      originsDetailOpen: selectedOriginsRoute !== null,
+    }),
+  originsDetailOpen: false,
+  setOriginsDetailOpen: (originsDetailOpen) => set({ originsDetailOpen }),
+  originsViewState: {
+    longitude: 18,
+    latitude: 8,
+    zoom: 2.2,
+    pitch: 0,
+    bearing: 0,
+  },
+  setOriginsViewState: (originsViewState) => set({ originsViewState }),
+  requestOriginsFocus: (longitude, latitude, zoom) =>
+    set((state) => ({
+      originsViewState: {
+        ...state.originsViewState,
+        longitude,
+        latitude,
+        zoom,
+        transitionDuration: 800,
       },
     })),
 }));

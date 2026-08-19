@@ -1,6 +1,6 @@
 .research-trail__launcher {
   position: fixed;
-  top: 78px;
+  top: 106px;
   left: 50%;
   z-index: 95;
   transform: translateX(-50%);
@@ -51,7 +51,7 @@
 
 .research-trail {
   position: fixed;
-  top: 78px;
+  top: 106px;
   left: 252px;
   z-index: 95;
   width: min(520px, calc(100vw - 664px));
@@ -259,17 +259,17 @@
 
 @media (max-width: 760px) {
   .research-trail__launcher {
-    top: 68px;
+    top: 100px;
     white-space: nowrap;
   }
 
   .research-trail {
-    top: 64px;
+    top: 98px;
     left: 10px;
     right: 10px;
     width: auto;
     min-width: 0;
-    max-height: calc(100vh - 168px);
+    max-height: calc(100vh - 202px);
     overflow-y: auto;
   }
 

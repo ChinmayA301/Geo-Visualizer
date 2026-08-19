@@ -12,9 +12,13 @@ Geo Visualizer is an interactive, cinematic map-based visualization that showcas
 - **GPU-Accelerated Data Overlays:** High-performance rendering of historical nodes and animated routes powered by `deck.gl`.
 - **Rich Historical Context:** Click on any node or route to open a detailed narrative panel, complete with modern legacy insights.
 - **Comparative Mythology Research Trail:** Follow 11 evidence-scored claims from Indo-European inheritance through Indo-Greek contact, Silk Road art, translation networks, and modern mass media.
+- **Human Origins Module:** Follow 12 guided chapters from pan-African *Homo sapiens* history through archaic admixture, Sahul, Beringia, regional food-production pathways, early urban worlds, and steppe-language dispersal models.
+- **Deep-Time Navigation:** Switch from the historical year slider to a chapter-based chronology that keeps 315,000 years of history legible without compressing the first cities into a few pixels.
+- **Agricultural Evidence Labels:** Distinguish strong independent domestication cases, connected development zones, regional innovations, and mixed local/introduced food systems.
 - **Transparent Evidence Model:** Research routes distinguish shared inheritance, documented contact, translation, local adaptation, convergence, and modern reception, with counter-arguments and linked scholarship.
+- **Ancestry Is Not Identity:** Origins evidence cards keep genetic ancestry, language, crops, material culture, and political formation analytically separate.
 - **Smooth Visual Transitions:** Opacity-based temporal fading ensures a fluid, immersive experience without jarring pop-ins.
-- **Keyboard Controls:** Play/Pause using `Space`, scrub time using `Left Arrow` / `Right Arrow`.
+- **Keyboard Controls:** Play/Pause using `Space`, scrub culture time with `Left Arrow` / `Right Arrow`, or step through Origins chapters with the same arrows. Every Origins map item is also available in a keyboard-focusable evidence list.
 
 ## Tech Stack
 
@@ -60,8 +64,9 @@ The optimized bundle will be available in the `dist` directory.
 
 ## Project Structure
 - `src/components/MapCanvas/`: The core deck.gl rendering and map layers.
+- `src/components/Origins*/`: The deep-time map, guided analysis, chronology, evidence panel, and legend.
 - `src/components/Timeline/`: The custom time-scrubber and playback controls.
-- `src/data/`: Static seed data holding Nodes, Threads, Eras, and Categories.
+- `src/data/`: Static research data holding cultural routes, origins chapters, evidence nodes, and publication anchors.
 - `src/store/`: Global state management with Zustand.
 - `src/hooks/useFilteredData.ts`: Central logic for processing active objects and fade transitions.
 
@@ -74,6 +79,8 @@ The optimized bundle will be available in the `dist` directory.
 ## Research dossier
 
 The methodology, analytical route, comparative matrix, and annotated reading library for the mythology and cultural-transmission layer are documented in [RESEARCH_DOSSIER.md](RESEARCH_DOSSIER.md). The dossier explicitly avoids one-directional diffusion claims and separates strong evidence from debated reconstruction.
+
+The Origins module's interpretive corrections, evidence streams, chronological boundary, and chapter-by-chapter route are documented in [ORIGINS_RESEARCH.md](ORIGINS_RESEARCH.md).
 
 ## License
 MIT License

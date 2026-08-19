@@ -1,0 +1,48 @@
+.mode-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 9px;
+  padding: 3px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: hsla(220, 28%, 8%, 0.92);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.3);
+  pointer-events: auto;
+}
+
+.mode-switch__button {
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: hsl(45, 9%, 65%);
+  font: 600 10px/1 'Inter', sans-serif;
+  letter-spacing: 0.25px;
+  cursor: pointer;
+  transition: color var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.mode-switch__button:hover {
+  color: var(--text-primary);
+  background: hsla(220, 18%, 20%, 0.7);
+}
+
+.mode-switch__button.is-active {
+  color: hsl(45, 26%, 95%);
+  background: hsl(220, 18%, 19%);
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.24);
+}
+
+.mode-switch__button:focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .mode-switch { margin-top: 6px; }
+  .mode-switch__button { height: 26px; padding: 0 8px; font-size: 9px; }
+}
+
