@@ -1,0 +1,4 @@
+@import '../OriginsTimeline/OriginsTimeline.css';
+
+.empires-timeline { border-color: hsla(211, 42%, 43%, 0.38); }
+.empires-timeline .origins-timeline__sequence { grid-template-columns: repeat(14, minmax(0, 1fr)); }

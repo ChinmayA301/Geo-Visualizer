@@ -2,6 +2,8 @@ import { create } from 'zustand';
 import {
   AppMode,
   Category,
+  EmpireNode,
+  EmpireRoute,
   HistoricalNode,
   HistoricalThread,
   OriginsNode,
@@ -73,6 +75,21 @@ interface AppState {
   originsViewState: AppMapViewState;
   setOriginsViewState: (viewState: AppMapViewState) => void;
   requestOriginsFocus: (longitude: number, latitude: number, zoom: number) => void;
+
+  // ─── Empires module ────────────────────────────────────────
+  empireChapterIndex: number;
+  setEmpireChapterIndex: (index: number) => void;
+  selectedEmpireNode: EmpireNode | null;
+  selectedEmpireRoute: EmpireRoute | null;
+  selectEmpireNode: (node: EmpireNode | null) => void;
+  selectEmpireRoute: (route: EmpireRoute | null) => void;
+  empireReturnFocusId: string | null;
+  setEmpireReturnFocusId: (id: string | null) => void;
+  empireDetailOpen: boolean;
+  setEmpireDetailOpen: (open: boolean) => void;
+  empireViewState: AppMapViewState;
+  setEmpireViewState: (viewState: AppMapViewState) => void;
+  requestEmpireFocus: (longitude: number, latitude: number, zoom: number) => void;
 }
 
 const ALL_CATEGORIES = new Set<Category>([
@@ -95,10 +112,14 @@ export const useAppStore = create<AppState>((set) => ({
       isPlaying: false,
       detailPanelOpen: false,
       originsDetailOpen: false,
+      empireDetailOpen: false,
       selectedNode: null,
       selectedThread: null,
       selectedOriginsNode: null,
       selectedOriginsRoute: null,
+      selectedEmpireNode: null,
+      selectedEmpireRoute: null,
+      empireReturnFocusId: null,
     }),
 
   // Time
@@ -202,6 +223,52 @@ export const useAppStore = create<AppState>((set) => ({
     set((state) => ({
       originsViewState: {
         ...state.originsViewState,
+        longitude,
+        latitude,
+        zoom,
+        transitionDuration: 800,
+      },
+    })),
+
+  empireChapterIndex: 0,
+  setEmpireChapterIndex: (empireChapterIndex) =>
+    set({
+      empireChapterIndex,
+      selectedEmpireNode: null,
+      selectedEmpireRoute: null,
+      empireReturnFocusId: null,
+      empireDetailOpen: false,
+    }),
+  selectedEmpireNode: null,
+  selectedEmpireRoute: null,
+  empireReturnFocusId: null,
+  setEmpireReturnFocusId: (empireReturnFocusId) => set({ empireReturnFocusId }),
+  selectEmpireNode: (selectedEmpireNode) =>
+    set({
+      selectedEmpireNode,
+      selectedEmpireRoute: null,
+      empireDetailOpen: selectedEmpireNode !== null,
+    }),
+  selectEmpireRoute: (selectedEmpireRoute) =>
+    set({
+      selectedEmpireRoute,
+      selectedEmpireNode: null,
+      empireDetailOpen: selectedEmpireRoute !== null,
+    }),
+  empireDetailOpen: false,
+  setEmpireDetailOpen: (empireDetailOpen) => set({ empireDetailOpen }),
+  empireViewState: {
+    longitude: 43,
+    latitude: 34,
+    zoom: 4.2,
+    pitch: 0,
+    bearing: 0,
+  },
+  setEmpireViewState: (empireViewState) => set({ empireViewState }),
+  requestEmpireFocus: (longitude, latitude, zoom) =>
+    set((state) => ({
+      empireViewState: {
+        ...state.empireViewState,
         longitude,
         latitude,
         zoom,

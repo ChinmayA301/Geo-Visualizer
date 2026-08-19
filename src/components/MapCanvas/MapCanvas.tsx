@@ -10,11 +10,13 @@ import { TIME_RANGE } from '../../data/eras';
 import { NODES, NODE_MAP } from '../../data/nodes';
 import { ORIGINS_CHAPTERS, ORIGINS_NODE_MAP, ORIGINS_ROUTE_MAP } from '../../data/origins';
 import { ORIGINS_ROUTE_COLORS } from '../../data/originsVisuals';
+import { EMPIRE_CHAPTERS, EMPIRE_NODE_MAP, EMPIRE_ROUTE_MAP } from '../../data/empires';
+import { EMPIRE_ROUTE_COLORS } from '../../data/empiresVisuals';
 import { THREADS } from '../../data/threads';
 import { useAnimationFrame } from '../../hooks/useAnimationFrame';
 import { useFilteredData, type VisibleNode, type VisibleThread } from '../../hooks/useFilteredData';
 import { useAppStore } from '../../store/useAppStore';
-import type { OriginsNode, OriginsRoute, OriginsRouteKind } from '../../types';
+import type { EmpireNode, EmpireRoute, EmpireRouteKind, OriginsNode, OriginsRoute, OriginsRouteKind } from '../../types';
 import { MapTooltip } from './MapTooltip';
 import './MapCanvas.css';
 
@@ -29,13 +31,23 @@ const ORIGINS_NODE_COLORS: Record<OriginsNode['kind'], [number, number, number]>
   steppe_center: [91, 158, 214],
 };
 
+const EMPIRE_NODE_COLORS: Record<EmpireNode['kind'], [number, number, number]> = {
+  imperial_core: [225, 91, 78],
+  frontier_zone: [231, 161, 70],
+  trade_hub: [54, 180, 171],
+  successor_center: [151, 116, 205],
+  colonial_port: [199, 102, 142],
+  legacy_system: [87, 150, 217],
+};
+
 type OriginsRouteWithPath = OriginsRoute & { path: [number, number][] };
+type EmpireRouteWithPath = EmpireRoute & { path: [number, number][] };
 type TooltipInfo = {
   x: number;
   y: number;
   text: string;
   subtext?: string;
-  mode: 'culture' | 'origins';
+  mode: 'culture' | 'origins' | 'empires';
   chapterIndex?: number;
 };
 
@@ -65,6 +77,14 @@ export function MapCanvas() {
   const selectOriginsRoute = useAppStore((state) => state.selectOriginsRoute);
   const selectedOriginsNode = useAppStore((state) => state.selectedOriginsNode);
   const selectedOriginsRoute = useAppStore((state) => state.selectedOriginsRoute);
+
+  const empireChapterIndex = useAppStore((state) => state.empireChapterIndex);
+  const empireViewState = useAppStore((state) => state.empireViewState);
+  const setEmpireViewState = useAppStore((state) => state.setEmpireViewState);
+  const selectEmpireNode = useAppStore((state) => state.selectEmpireNode);
+  const selectEmpireRoute = useAppStore((state) => state.selectEmpireRoute);
+  const selectedEmpireNode = useAppStore((state) => state.selectedEmpireNode);
+  const selectedEmpireRoute = useAppStore((state) => state.selectedEmpireRoute);
 
   const { visibleNodes, visibleThreads } = useFilteredData(NODES, THREADS, currentYear, activeCategories);
 
@@ -292,10 +312,118 @@ export function MapCanvas() {
     return [routeGlow, routeLayer, nodeGlow, nodeLayer, labels];
   }, [appMode, chapterIndex, originsChapter.id, originsNodes, originsRoutes, selectOriginsNode, selectOriginsRoute, selectedOriginsNode?.id, selectedOriginsRoute?.id]);
 
-  const viewState = appMode === 'culture' ? cultureViewState : originsViewState;
-  const layers = [...cultureLayers, ...originsLayers];
+  const empireChapter = EMPIRE_CHAPTERS[empireChapterIndex];
+  const empireNodes = useMemo(
+    () => empireChapter.nodeIds.map((id) => EMPIRE_NODE_MAP.get(id)).filter(Boolean) as EmpireNode[],
+    [empireChapter]
+  );
+  const empireRoutes = useMemo(
+    () => empireChapter.routeIds.map((id) => EMPIRE_ROUTE_MAP.get(id)).filter(Boolean)
+      .map((route) => ({ ...route, path: buildEmpirePath(route as EmpireRoute) })) as EmpireRouteWithPath[],
+    [empireChapter]
+  );
+
+  const empireLayers = useMemo(() => {
+    const routeGlow = new PathLayer<EmpireRouteWithPath>({
+      id: `empire-route-glow-${empireChapter.id}`,
+      visible: appMode === 'empires',
+      data: empireRoutes,
+      getPath: (route) => route.path,
+      getColor: (route) => [...EMPIRE_ROUTE_COLORS[route.kind], route.id === selectedEmpireRoute?.id ? 108 : 42],
+      getWidth: (route) => route.id === selectedEmpireRoute?.id ? 15 : 10,
+      widthUnits: 'pixels',
+      capRounded: true,
+      jointRounded: true,
+    });
+
+    const routeLayer = new PathLayer<EmpireRouteWithPath>({
+      id: `empire-routes-${empireChapter.id}`,
+      visible: appMode === 'empires',
+      data: empireRoutes,
+      getPath: (route) => route.path,
+      getColor: (route) => [...EMPIRE_ROUTE_COLORS[route.kind], route.evidenceLevel === 'contested' ? 145 : 225],
+      getWidth: (route) => route.id === selectedEmpireRoute?.id ? 5 : 3,
+      widthUnits: 'pixels',
+      capRounded: true,
+      jointRounded: true,
+      pickable: true,
+      autoHighlight: true,
+      highlightColor: [255, 255, 255, 80],
+      onClick: ({ object }) => {
+        setTooltipInfo(null);
+        if (object) selectEmpireRoute(object);
+      },
+      onHover: ({ object, x, y }) => setTooltipInfo(object ? {
+        x, y, mode: 'empires', chapterIndex: empireChapterIndex, text: object.title,
+        subtext: `${evidenceLabel(object.evidenceLevel)} · ${empireRouteKindLabel(object.kind)}`,
+      } : null),
+      updateTriggers: { getWidth: [selectedEmpireRoute?.id] },
+    });
+
+    const nodeGlow = new ScatterplotLayer<EmpireNode>({
+      id: `empire-node-glow-${empireChapter.id}`,
+      visible: appMode === 'empires',
+      data: empireNodes,
+      getPosition: (node) => node.coordinates,
+      getRadius: (node) => node.id === selectedEmpireNode?.id ? 18 : 12,
+      getFillColor: (node) => [...EMPIRE_NODE_COLORS[node.kind], node.id === selectedEmpireNode?.id ? 88 : 42],
+      radiusUnits: 'pixels',
+      updateTriggers: { getRadius: [selectedEmpireNode?.id], getFillColor: [selectedEmpireNode?.id] },
+    });
+
+    const nodeLayer = new ScatterplotLayer<EmpireNode>({
+      id: `empire-nodes-${empireChapter.id}`,
+      visible: appMode === 'empires',
+      data: empireNodes,
+      getPosition: (node) => node.coordinates,
+      getRadius: (node) => node.id === selectedEmpireNode?.id ? 8 : 6,
+      getFillColor: (node) => [...EMPIRE_NODE_COLORS[node.kind], 245],
+      getLineColor: [244, 237, 218, 170],
+      getLineWidth: 1,
+      stroked: true,
+      radiusUnits: 'pixels',
+      lineWidthUnits: 'pixels',
+      pickable: true,
+      autoHighlight: true,
+      highlightColor: [255, 255, 255, 75],
+      onClick: ({ object }) => {
+        setTooltipInfo(null);
+        if (object) selectEmpireNode(object);
+      },
+      onHover: ({ object, x, y }) => setTooltipInfo(object ? {
+        x, y, mode: 'empires', chapterIndex: empireChapterIndex, text: object.name,
+        subtext: `${empireNodeKindLabel(object.kind)} · ${evidenceLabel(object.evidenceLevel)}`,
+      } : null),
+      updateTriggers: { getRadius: [selectedEmpireNode?.id] },
+    });
+
+    const labels = new TextLayer<EmpireNode>({
+      id: `empire-labels-${empireChapter.id}`,
+      visible: appMode === 'empires',
+      data: empireNodes,
+      getPosition: (node) => node.coordinates,
+      getText: (node) => EMPIRE_SHORT_LABELS[node.id] ?? node.name,
+      getColor: [229, 224, 210, 215],
+      getSize: 11,
+      getPixelOffset: [0, -14],
+      getTextAnchor: 'middle',
+      getAlignmentBaseline: 'bottom',
+      fontFamily: 'Inter, sans-serif',
+      fontWeight: 600,
+      fontSettings: { sdf: true },
+      outlineWidth: 3,
+      outlineColor: [8, 12, 19, 225],
+      sizeUnits: 'pixels',
+      pickable: false,
+    });
+
+    return [routeGlow, routeLayer, nodeGlow, nodeLayer, labels];
+  }, [appMode, empireChapter.id, empireChapterIndex, empireNodes, empireRoutes, selectEmpireNode, selectEmpireRoute, selectedEmpireNode?.id, selectedEmpireRoute?.id]);
+
+  const viewState = appMode === 'culture' ? cultureViewState : appMode === 'origins' ? originsViewState : empireViewState;
+  const layers = [...cultureLayers, ...originsLayers, ...empireLayers];
   const visibleTooltip = tooltipInfo?.mode === appMode &&
-    (appMode === 'culture' || tooltipInfo.chapterIndex === chapterIndex) ? tooltipInfo : null;
+    (appMode === 'culture' || tooltipInfo.chapterIndex === (appMode === 'origins' ? chapterIndex : empireChapterIndex)) ? tooltipInfo : null;
 
   return (
     <div className="map-canvas">
@@ -315,7 +443,8 @@ export function MapCanvas() {
             transitionDuration: undefined,
           };
           if (appMode === 'culture') setCultureViewState(normalized);
-          else setOriginsViewState(normalized);
+          else if (appMode === 'origins') setOriginsViewState(normalized);
+          else setEmpireViewState(normalized);
         }}
       >
         <Map mapStyle={MAP_STYLE} attributionControl={false}>
@@ -330,6 +459,22 @@ export function MapCanvas() {
 function buildOriginsPath(route: OriginsRoute): [number, number][] {
   const source = ORIGINS_NODE_MAP.get(route.source);
   const target = ORIGINS_NODE_MAP.get(route.target);
+  if (!source || !target) return [];
+  const points = [source.coordinates, ...(route.waypoints ?? []), target.coordinates];
+  return points.reduce<[number, number][]>((unwrapped, point) => {
+    if (unwrapped.length === 0) return [[...point]];
+    const previousLongitude = unwrapped[unwrapped.length - 1][0];
+    let longitude = point[0];
+    while (longitude - previousLongitude > 180) longitude -= 360;
+    while (longitude - previousLongitude < -180) longitude += 360;
+    unwrapped.push([longitude, point[1]]);
+    return unwrapped;
+  }, []);
+}
+
+function buildEmpirePath(route: EmpireRoute): [number, number][] {
+  const source = EMPIRE_NODE_MAP.get(route.source);
+  const target = EMPIRE_NODE_MAP.get(route.target);
   if (!source || !target) return [];
   const points = [source.coordinates, ...(route.waypoints ?? []), target.coordinates];
   return points.reduce<[number, number][]>((unwrapped, point) => {
@@ -365,6 +510,21 @@ function routeKindLabel(kind: OriginsRouteKind) {
   })[kind];
 }
 
+function empireNodeKindLabel(kind: EmpireNode['kind']) {
+  return ({
+    imperial_core: 'Imperial core', frontier_zone: 'Frontier zone', trade_hub: 'Exchange hub',
+    successor_center: 'Successor center', colonial_port: 'Colonial port', legacy_system: 'Modern system',
+  })[kind];
+}
+
+function empireRouteKindLabel(kind: EmpireRouteKind) {
+  return ({
+    conquest: 'Conquest', administration: 'Administration', trade_exchange: 'Trade & exchange',
+    religion_language: 'Religion & language', coerced_movement: 'Coerced movement', extraction: 'Extraction',
+    successor_legacy: 'Succession & afterlife',
+  })[kind];
+}
+
 const SHORT_LABELS: Record<string, string> = {
   'southern-africa-network': 'Southern Africa', 'levant-gateway': 'Southwest Asian gateway',
   'neanderthal-range': 'Neanderthal Eurasia', 'south-asia-corridor': 'South Asian corridor',
@@ -377,6 +537,17 @@ const SHORT_LABELS: Record<string, string> = {
   'erltou-shang': 'Erlitou / Shang', 'lower-volga': 'Caucasus–Lower Volga', 'corded-ware': 'Corded Ware',
   'western-ie-branches': 'Western branch zones', 'sintashta': 'Sintashta networks', 'bmac': 'BMAC interface',
   'iranian-branch-zone': 'Iranian branches', 'indo-aryan-zone': 'Indo-Aryan zone',
+};
+
+const EMPIRE_SHORT_LABELS: Record<string, string> = {
+  'northern-mesopotamia': 'Northern Mesopotamia',
+  'constantinople': 'Constantinople / Istanbul',
+  'ai-khanoum': 'Ai Khanoum',
+  'delhi-modern': 'New Delhi',
+  'new-york-un': 'United Nations',
+  'addis-au': 'African Union',
+  'brussels-eu': 'European Union',
+  'beijing-modern': 'Beijing',
 };
 
 function originsLabelOffset(id: string): [number, number] {

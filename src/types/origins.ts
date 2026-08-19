@@ -1,6 +1,6 @@
 import type { EvidenceLevel } from './threads';
 
-export type AppMode = 'culture' | 'origins';
+export type AppMode = 'culture' | 'origins' | 'empires';
 
 export type OriginsPhase =
   | 'african_origins'
@@ -82,4 +82,3 @@ export interface OriginsChapter {
     zoom: number;
   };
 }
-

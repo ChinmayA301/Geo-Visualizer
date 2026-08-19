@@ -1,0 +1,94 @@
+@import '../OriginsExplorer/OriginsExplorer.css';
+
+.empires-explorer {
+  border-color: hsla(211, 42%, 43%, 0.38);
+  background: hsla(220, 30%, 7%, 0.95);
+}
+
+.empires-explorer .origins-explorer__phases button.is-active {
+  color: hsl(211, 68%, 72%);
+}
+
+.empires-explorer .origins-explorer__heading { position: relative; }
+
+.empires-explorer__collapse {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: hsl(220, 18%, 14%);
+  color: hsl(45, 11%, 72%);
+}
+
+.empires-explorer__collapse svg,
+.empires-explorer__reopen svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.empires-explorer--collapsed {
+  bottom: auto;
+  padding: 0;
+  overflow: hidden;
+}
+
+.empires-explorer__reopen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  text-align: left;
+}
+
+.empires-explorer__reopen > span { min-width: 0; }
+.empires-explorer__reopen strong { display: block; font-size: 12px; }
+.empires-explorer__reopen small { display: block; overflow: hidden; margin-top: 2px; color: hsl(45, 10%, 64%); font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .empires-explorer__collapse { display: grid; }
+  .empires-explorer .origins-explorer__heading h2 { padding-right: 38px; }
+  .empires-explorer .origins-explorer__phases button { min-height: 52px; }
+  .empires-explorer .origins-explorer__phases span {
+    display: block;
+    font-size: 7px;
+    line-height: 1.1;
+    white-space: normal;
+  }
+  .empires-explorer--collapsed { max-height: none; }
+}
+
+.empires-explorer__stage {
+  display: inline-flex;
+  margin-bottom: 8px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: hsl(220, 20%, 15%);
+  color: hsl(42, 63%, 71%);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+}
+
+.empires-explorer__stage--fragmentation { color: hsl(4, 66%, 70%); }
+.empires-explorer__stage--afterlife { color: hsl(211, 68%, 72%); }
+.empires-explorer__stage--expansion { color: hsl(326, 53%, 72%); }
+.empires-explorer__stage--consolidation { color: hsl(166, 48%, 65%); }

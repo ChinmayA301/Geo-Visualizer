@@ -10,7 +10,12 @@ import { OriginsExplorer } from './components/OriginsExplorer/OriginsExplorer';
 import { OriginsTimeline } from './components/OriginsTimeline/OriginsTimeline';
 import { OriginsDetail } from './components/OriginsDetail/OriginsDetail';
 import { OriginsLegend } from './components/OriginsLegend/OriginsLegend';
+import { EmpiresExplorer } from './components/EmpiresExplorer/EmpiresExplorer';
+import { EmpiresTimeline } from './components/EmpiresTimeline/EmpiresTimeline';
+import { EmpiresDetail } from './components/EmpiresDetail/EmpiresDetail';
+import { EmpiresLegend } from './components/EmpiresLegend/EmpiresLegend';
 import { ORIGINS_CHAPTERS } from './data/origins';
+import { EMPIRE_CHAPTERS } from './data/empires';
 import { useAppStore } from './store/useAppStore';
 import './App.css';
 
@@ -21,6 +26,8 @@ function App() {
   const appMode = useAppStore((s) => s.appMode);
   const originsChapterIndex = useAppStore((s) => s.originsChapterIndex);
   const setOriginsChapterIndex = useAppStore((s) => s.setOriginsChapterIndex);
+  const empireChapterIndex = useAppStore((s) => s.empireChapterIndex);
+  const setEmpireChapterIndex = useAppStore((s) => s.setEmpireChapterIndex);
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -38,6 +45,8 @@ function App() {
           e.preventDefault();
           if (appMode === 'origins') {
             setOriginsChapterIndex(Math.min(ORIGINS_CHAPTERS.length - 1, originsChapterIndex + 1));
+          } else if (appMode === 'empires') {
+            setEmpireChapterIndex(Math.min(EMPIRE_CHAPTERS.length - 1, empireChapterIndex + 1));
           } else {
             setCurrentYear(currentYear + 50);
           }
@@ -46,6 +55,8 @@ function App() {
           e.preventDefault();
           if (appMode === 'origins') {
             setOriginsChapterIndex(Math.max(0, originsChapterIndex - 1));
+          } else if (appMode === 'empires') {
+            setEmpireChapterIndex(Math.max(0, empireChapterIndex - 1));
           } else {
             setCurrentYear(currentYear - 50);
           }
@@ -54,7 +65,7 @@ function App() {
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-  }, [appMode, currentYear, originsChapterIndex, setCurrentYear, setOriginsChapterIndex, togglePlayback]);
+  }, [appMode, currentYear, empireChapterIndex, originsChapterIndex, setCurrentYear, setEmpireChapterIndex, setOriginsChapterIndex, togglePlayback]);
 
   return (
     <div className="app" id="app-root">
@@ -68,12 +79,19 @@ function App() {
           <Timeline />
           <ResearchTrail />
         </>
-      ) : (
+      ) : appMode === 'origins' ? (
         <>
           <OriginsExplorer />
           <OriginsDetail />
           <OriginsLegend />
           <OriginsTimeline />
+        </>
+      ) : (
+        <>
+          <EmpiresExplorer />
+          <EmpiresDetail />
+          <EmpiresLegend />
+          <EmpiresTimeline />
         </>
       )}
 
@@ -83,7 +101,11 @@ function App() {
           <span className="app__title-geo">Geo</span>Visualizer
         </h1>
         <p className="app__subtitle">
-          {appMode === 'culture' ? 'Culture, movement & living stories' : 'Populations, food systems & first states'}
+          {appMode === 'culture'
+            ? 'Culture, movement & living stories'
+            : appMode === 'origins'
+              ? 'Populations, food systems & first states'
+              : 'Power, fracture & institutional afterlives'}
         </p>
         <ModeSwitch />
       </div>

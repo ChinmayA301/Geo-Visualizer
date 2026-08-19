@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { ORIGINS_NODE_MAP } from '../../data/origins';
 import { ORIGINS_SOURCE_MAP } from '../../data/originsSources';
 import { useAppStore } from '../../store/useAppStore';
@@ -155,4 +156,3 @@ function nodeKindLabel(kind: OriginsNode['kind']) {
 function routeKindLabel(kind: OriginsRoute['kind']) {
   return ({ sapiens_dispersal: 'Dispersal model', archaic_admixture: 'Archaic admixture', food_transition: 'Food-system exchange', population_interaction: 'Population interaction', language_model: 'Language dispersal model', urban_network: 'Urban exchange' })[kind];
 }
-import { useEffect, useRef } from 'react';

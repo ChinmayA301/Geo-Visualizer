@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-19T22:47:31Z",
+  "title": "Design System: Geo-Visualizer",
+  "extensions": {
+    "colorMeta": {
+      "bg-primary": {
+        "role": "neutral",
+        "displayName": "Cartographic Night",
+        "canonical": "hsl(220, 25%, 6%)",
+        "tonalRamp": ["hsl(220, 25%, 6%)", "hsl(220, 25%, 15%)", "hsl(220, 25%, 25%)", "hsl(220, 25%, 35%)", "hsl(220, 25%, 50%)", "hsl(220, 25%, 65%)", "hsl(220, 25%, 80%)", "hsl(220, 25%, 95%)"]
+      },
+      "bg-secondary": {
+        "role": "neutral",
+        "displayName": "Instrument Black",
+        "canonical": "hsl(220, 20%, 10%)",
+        "tonalRamp": ["hsl(220, 20%, 10%)", "hsl(220, 20%, 15%)", "hsl(220, 20%, 25%)", "hsl(220, 20%, 35%)", "hsl(220, 20%, 50%)", "hsl(220, 20%, 65%)", "hsl(220, 20%, 80%)", "hsl(220, 20%, 95%)"]
+      },
+      "bg-tertiary": {
+        "role": "neutral",
+        "displayName": "Raised Slate",
+        "canonical": "hsl(220, 18%, 14%)",
+        "tonalRamp": ["hsl(220, 18%, 14%)", "hsl(220, 18%, 20%)", "hsl(220, 18%, 30%)", "hsl(220, 18%, 40%)", "hsl(220, 18%, 55%)", "hsl(220, 18%, 68%)", "hsl(220, 18%, 82%)", "hsl(220, 18%, 95%)"]
+      },
+      "bg-glass": {
+        "role": "neutral",
+        "displayName": "Atlas Glass",
+        "canonical": "hsla(220, 30%, 12%, 0.75)",
+        "tonalRamp": ["hsla(220, 30%, 12%, 0.75)", "hsla(220, 30%, 18%, 0.75)", "hsla(220, 30%, 28%, 0.75)", "hsla(220, 30%, 40%, 0.75)", "hsla(220, 30%, 55%, 0.75)", "hsla(220, 30%, 68%, 0.75)", "hsla(220, 30%, 82%, 0.75)", "hsla(220, 30%, 95%, 0.75)"]
+      },
+      "bg-glass-hover": {
+        "role": "neutral",
+        "displayName": "Atlas Glass Hover",
+        "canonical": "hsla(220, 30%, 16%, 0.8)",
+        "tonalRamp": ["hsla(220, 30%, 16%, 0.8)", "hsla(220, 30%, 22%, 0.8)", "hsla(220, 30%, 32%, 0.8)", "hsla(220, 30%, 44%, 0.8)", "hsla(220, 30%, 56%, 0.8)", "hsla(220, 30%, 69%, 0.8)", "hsla(220, 30%, 82%, 0.8)", "hsla(220, 30%, 95%, 0.8)"]
+      },
+      "text-primary": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "hsl(45, 20%, 92%)",
+        "tonalRamp": ["hsl(45, 20%, 15%)", "hsl(45, 20%, 25%)", "hsl(45, 20%, 35%)", "hsl(45, 20%, 45%)", "hsl(45, 20%, 58%)", "hsl(45, 20%, 72%)", "hsl(45, 20%, 84%)", "hsl(45, 20%, 92%)"]
+      },
+      "text-secondary": {
+        "role": "neutral",
+        "displayName": "Warm Ash",
+        "canonical": "hsl(45, 10%, 60%)",
+        "tonalRamp": ["hsl(45, 10%, 15%)", "hsl(45, 10%, 25%)", "hsl(45, 10%, 35%)", "hsl(45, 10%, 45%)", "hsl(45, 10%, 60%)", "hsl(45, 10%, 70%)", "hsl(45, 10%, 82%)", "hsl(45, 10%, 95%)"]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Slate Quiet",
+        "canonical": "hsl(220, 15%, 40%)",
+        "tonalRamp": ["hsl(220, 15%, 15%)", "hsl(220, 15%, 25%)", "hsl(220, 15%, 35%)", "hsl(220, 15%, 40%)", "hsl(220, 15%, 55%)", "hsl(220, 15%, 68%)", "hsl(220, 15%, 82%)", "hsl(220, 15%, 95%)"]
+      },
+      "text-accent": {
+        "role": "primary",
+        "displayName": "Atlas Gold",
+        "canonical": "hsl(38, 90%, 65%)",
+        "tonalRamp": ["hsl(38, 90%, 15%)", "hsl(38, 90%, 25%)", "hsl(38, 90%, 35%)", "hsl(38, 90%, 45%)", "hsl(38, 90%, 55%)", "hsl(38, 90%, 65%)", "hsl(38, 90%, 80%)", "hsl(38, 90%, 95%)"]
+      },
+      "border-subtle": {
+        "role": "neutral",
+        "displayName": "Atlas Hairline",
+        "canonical": "hsla(220, 20%, 25%, 0.5)",
+        "tonalRamp": ["hsla(220, 20%, 15%, 0.5)", "hsla(220, 20%, 25%, 0.5)", "hsla(220, 20%, 35%, 0.5)", "hsla(220, 20%, 45%, 0.5)", "hsla(220, 20%, 55%, 0.5)", "hsla(220, 20%, 68%, 0.5)", "hsla(220, 20%, 82%, 0.5)", "hsla(220, 20%, 95%, 0.5)"]
+      },
+      "border-glow": {
+        "role": "primary",
+        "displayName": "Gold Focus Haze",
+        "canonical": "hsla(38, 80%, 55%, 0.3)",
+        "tonalRamp": ["hsla(38, 80%, 15%, 0.3)", "hsla(38, 80%, 25%, 0.3)", "hsla(38, 80%, 35%, 0.3)", "hsla(38, 80%, 45%, 0.3)", "hsla(38, 80%, 55%, 0.3)", "hsla(38, 80%, 65%, 0.3)", "hsla(38, 80%, 80%, 0.3)", "hsla(38, 80%, 95%, 0.3)"]
+      },
+      "border-empire": {
+        "role": "secondary",
+        "displayName": "Institution Blue Hairline",
+        "canonical": "hsla(211, 42%, 43%, 0.38)",
+        "tonalRamp": ["hsla(211, 42%, 15%, 0.38)", "hsla(211, 42%, 25%, 0.38)", "hsla(211, 42%, 35%, 0.38)", "hsla(211, 42%, 43%, 0.38)", "hsla(211, 42%, 55%, 0.38)", "hsla(211, 42%, 68%, 0.38)", "hsla(211, 42%, 82%, 0.38)", "hsla(211, 42%, 95%, 0.38)"]
+      },
+      "route-conquest": {
+        "role": "secondary",
+        "displayName": "Conquest Red",
+        "canonical": "rgb(218, 91, 82)",
+        "tonalRamp": ["hsl(4, 65%, 15%)", "hsl(4, 65%, 25%)", "hsl(4, 65%, 35%)", "hsl(4, 65%, 45%)", "hsl(4, 65%, 55%)", "hsl(4, 65%, 65%)", "hsl(4, 65%, 80%)", "hsl(4, 65%, 95%)"]
+      },
+      "route-administration": {
+        "role": "secondary",
+        "displayName": "Administration Amber",
+        "canonical": "rgb(234, 164, 71)",
+        "tonalRamp": ["hsl(34, 80%, 15%)", "hsl(34, 80%, 25%)", "hsl(34, 80%, 35%)", "hsl(34, 80%, 45%)", "hsl(34, 80%, 55%)", "hsl(34, 80%, 65%)", "hsl(34, 80%, 80%)", "hsl(34, 80%, 95%)"]
+      },
+      "route-trade-exchange": {
+        "role": "secondary",
+        "displayName": "Exchange Teal",
+        "canonical": "rgb(58, 181, 174)",
+        "tonalRamp": ["hsl(177, 51%, 15%)", "hsl(177, 51%, 25%)", "hsl(177, 51%, 35%)", "hsl(177, 51%, 47%)", "hsl(177, 51%, 55%)", "hsl(177, 51%, 65%)", "hsl(177, 51%, 80%)", "hsl(177, 51%, 95%)"]
+      },
+      "route-religion-language": {
+        "role": "secondary",
+        "displayName": "Religion and Language Violet",
+        "canonical": "rgb(160, 119, 211)",
+        "tonalRamp": ["hsl(267, 51%, 15%)", "hsl(267, 51%, 25%)", "hsl(267, 51%, 35%)", "hsl(267, 51%, 45%)", "hsl(267, 51%, 55%)", "hsl(267, 51%, 65%)", "hsl(267, 51%, 80%)", "hsl(267, 51%, 95%)"]
+      },
+      "route-coerced-movement": {
+        "role": "secondary",
+        "displayName": "Coerced Movement Rose",
+        "canonical": "rgb(204, 105, 145)",
+        "tonalRamp": ["hsl(336, 49%, 15%)", "hsl(336, 49%, 25%)", "hsl(336, 49%, 35%)", "hsl(336, 49%, 45%)", "hsl(336, 49%, 55%)", "hsl(336, 49%, 65%)", "hsl(336, 49%, 80%)", "hsl(336, 49%, 95%)"]
+      },
+      "route-extraction": {
+        "role": "secondary",
+        "displayName": "Extraction Umber",
+        "canonical": "rgb(184, 132, 73)",
+        "tonalRamp": ["hsl(32, 44%, 15%)", "hsl(32, 44%, 25%)", "hsl(32, 44%, 35%)", "hsl(32, 44%, 45%)", "hsl(32, 44%, 55%)", "hsl(32, 44%, 65%)", "hsl(32, 44%, 80%)", "hsl(32, 44%, 95%)"]
+      },
+      "route-successor-legacy": {
+        "role": "secondary",
+        "displayName": "Successor Blue",
+        "canonical": "rgb(91, 151, 217)",
+        "tonalRamp": ["hsl(211, 62%, 15%)", "hsl(211, 62%, 25%)", "hsl(211, 62%, 35%)", "hsl(211, 62%, 45%)", "hsl(211, 62%, 55%)", "hsl(211, 62%, 65%)", "hsl(211, 62%, 80%)", "hsl(211, 62%, 95%)"]
+      },
+      "evidence-strong": {
+        "role": "tertiary",
+        "displayName": "Strong Evidence Green",
+        "canonical": "hsl(153, 52%, 65%)",
+        "tonalRamp": ["hsl(153, 52%, 15%)", "hsl(153, 52%, 25%)", "hsl(153, 52%, 35%)", "hsl(153, 52%, 45%)", "hsl(153, 52%, 55%)", "hsl(153, 52%, 65%)", "hsl(153, 52%, 80%)", "hsl(153, 52%, 95%)"]
+      },
+      "evidence-moderate": {
+        "role": "tertiary",
+        "displayName": "Moderate Evidence Amber",
+        "canonical": "hsl(44, 72%, 67%)",
+        "tonalRamp": ["hsl(44, 72%, 15%)", "hsl(44, 72%, 25%)", "hsl(44, 72%, 35%)", "hsl(44, 72%, 45%)", "hsl(44, 72%, 55%)", "hsl(44, 72%, 67%)", "hsl(44, 72%, 80%)", "hsl(44, 72%, 95%)"]
+      },
+      "evidence-contested": {
+        "role": "tertiary",
+        "displayName": "Contested Evidence Coral",
+        "canonical": "hsl(21, 78%, 68%)",
+        "tonalRamp": ["hsl(21, 78%, 15%)", "hsl(21, 78%, 25%)", "hsl(21, 78%, 35%)", "hsl(21, 78%, 45%)", "hsl(21, 78%, 55%)", "hsl(21, 78%, 68%)", "hsl(21, 78%, 80%)", "hsl(21, 78%, 95%)"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Atlas Wordmark", "purpose": "Airy uppercase product title." },
+      "headline": { "displayName": "Evidence Headline", "purpose": "Chapter and evidence titles in narrow reading panels." },
+      "title": { "displayName": "Guide Title", "purpose": "Primary headings for guided analysis surfaces." },
+      "body": { "displayName": "Evidence Body", "purpose": "Explanations, cautions, and source context." },
+      "body-lead": { "displayName": "Evidence Lead", "purpose": "High-priority summary paragraph in evidence detail." },
+      "label": { "displayName": "Chronology Label", "purpose": "Uppercase phase, period, section, and evidence metadata." },
+      "control": { "displayName": "Instrument Control", "purpose": "Compact module switches, chips, and control labels." }
+    },
+    "shadows": [
+      { "name": "surface-ambient", "value": "0 8px 32px rgba(0, 0, 0, 0.4)", "purpose": "General elevated map controls and tooltips." },
+      { "name": "panel-ambient", "value": "0 18px 48px rgba(0, 0, 0, 0.48)", "purpose": "Persistent guide panels and evidence drawers." },
+      { "name": "legend-ambient", "value": "0 10px 26px rgba(0, 0, 0, 0.34)", "purpose": "Compact route keys above the map." },
+      { "name": "control-ambient", "value": "0 7px 18px rgba(0, 0, 0, 0.3)", "purpose": "Module switch shell." },
+      { "name": "gold-haze", "value": "0 0 30px rgba(235, 172, 35, 0.15)", "purpose": "Restrained warm emphasis without lifting a full surface." }
+    ],
+    "motion": [
+      { "name": "fast", "value": "150ms ease", "purpose": "Hover, focus, color, and small control state transitions." },
+      { "name": "normal", "value": "250ms ease", "purpose": "Default component transitions." },
+      { "name": "slow", "value": "400ms ease", "purpose": "Deliberate large state changes." },
+      { "name": "guide-reveal", "value": "420ms cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Clipped reveal for a guided analysis surface." },
+      { "name": "drawer-enter", "value": "320ms cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Evidence drawer entrance from the right." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "760px" },
+      { "name": "compact-panel", "value": "900px" },
+      { "name": "legend-withdrawal", "value": "980px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Module Switch",
+      "kind": "nav",
+      "refersTo": "mode-switch",
+      "description": "Compact segmented navigation for moving among map modules.",
+      "html": "<div class=\"ds-mode-switch\" role=\"group\" aria-label=\"Choose map module\"><button class=\"ds-mode-switch__button\" aria-pressed=\"false\">Culture atlas</button><button class=\"ds-mode-switch__button\" aria-pressed=\"false\">Human origins</button><button class=\"ds-mode-switch__button is-active\" aria-pressed=\"true\">Empires &amp; legacies</button></div>",
+      "css": ".ds-mode-switch { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--border-subtle); border-radius: 9px; background: hsla(220, 28%, 8%, 0.92); backdrop-filter: blur(16px); box-shadow: 0 7px 18px rgba(0, 0, 0, 0.3); } .ds-mode-switch__button { height: 28px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; color: hsl(45, 9%, 65%); font: 600 10px/1 Inter, sans-serif; letter-spacing: 0.25px; cursor: pointer; transition: color 150ms ease, background 150ms ease, box-shadow 150ms ease; } .ds-mode-switch__button:hover { color: var(--text-primary); background: hsla(220, 18%, 20%, 0.7); } .ds-mode-switch__button.is-active { color: hsl(45, 26%, 95%); background: hsl(220, 18%, 19%); box-shadow: 0 2px 7px rgba(0, 0, 0, 0.24); } .ds-mode-switch__button:focus-visible { outline: 2px solid var(--text-accent); outline-offset: 3px; }"
+    },
+    {
+      "name": "Guided Analysis Panel",
+      "kind": "card",
+      "refersTo": "guide-panel",
+      "description": "Primary glass instrument for chapter guidance and evidence navigation.",
+      "html": "<aside class=\"ds-guide\"><header><h2>Guided analysis</h2><p>Follow the map through evidence, chronology, and competing interpretations.</p></header><div class=\"ds-guide__divider\"></div><span class=\"ds-guide__meta\">CURRENT PHASE · 1 OF 14</span><h3>Chapter title</h3><p class=\"ds-guide__body\">A compact thesis keeps the spatial story primary while making the claim inspectable.</p></aside>",
+      "css": ".ds-guide { width: 356px; padding: 18px; border: 1px solid hsla(211, 42%, 43%, 0.38); border-radius: 16px; background: hsla(220, 30%, 7%, 0.95); color: var(--text-primary); font-family: Inter, sans-serif; backdrop-filter: blur(22px); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.46); } .ds-guide h2 { max-width: 24ch; color: hsl(45, 24%, 94%); font-size: 18px; line-height: 1.25; letter-spacing: -0.02em; } .ds-guide header p { max-width: 38ch; margin-top: 7px; color: hsl(45, 10%, 67%); font-size: 12px; line-height: 1.5; } .ds-guide__divider { margin: 16px 0; border-top: 1px solid var(--border-subtle); } .ds-guide__meta { color: hsl(211, 68%, 72%); font-size: 9px; font-weight: 600; letter-spacing: 0.55px; text-transform: uppercase; } .ds-guide h3 { margin-top: 8px; color: var(--text-primary); font-size: 22px; line-height: 1.22; letter-spacing: -0.025em; } .ds-guide__body { margin-top: 10px; color: hsl(45, 13%, 75%); font-size: 13px; line-height: 1.62; }"
+    },
+    {
+      "name": "Active Phase Button",
+      "kind": "button",
+      "refersTo": "mode-switch-button-active",
+      "description": "Icon-and-label navigation state for the current guided phase.",
+      "html": "<button class=\"ds-phase is-active\" aria-current=\"step\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M4 12h16M12 4c2 2.3 3 5 3 8s-1 5.7-3 8c-2-2.3-3-5-3-8s1-5.7 3-8Z\"/></svg><span>Current phase</span></button>",
+      "css": ".ds-phase { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 54px; gap: 5px; padding: 5px 2px; border: 0; border-radius: 8px; background: transparent; color: hsl(220, 9%, 53%); font-family: Inter, sans-serif; cursor: pointer; transition: color 150ms ease, background 150ms ease; } .ds-phase svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; } .ds-phase span { font-size: 8px; font-weight: 600; line-height: 1.15; text-align: center; } .ds-phase:hover { color: hsl(45, 11%, 76%); background: hsl(220, 18%, 14%); } .ds-phase.is-active { color: hsl(211, 68%, 72%); background: hsl(220, 18%, 17%); } .ds-phase:focus-visible { outline: 2px solid var(--text-accent); outline-offset: 2px; }"
+    },
+    {
+      "name": "Evidence Index Row",
+      "kind": "button",
+      "description": "Quiet full-width trigger that connects a named map mark to evidence detail.",
+      "html": "<button class=\"ds-evidence-row\"><span class=\"ds-evidence-row__mark\" aria-hidden=\"true\"></span><span>Evidence item</span><small>Moderate</small></button>",
+      "css": ".ds-evidence-row { display: grid; grid-template-columns: 9px 1fr auto; align-items: center; gap: 7px; width: 100%; min-height: 32px; padding: 6px 7px; border: 0; border-radius: 6px; background: transparent; color: hsl(45, 11%, 72%); font-family: Inter, sans-serif; font-size: 10px; line-height: 1.3; text-align: left; cursor: pointer; } .ds-evidence-row:hover { background: hsl(220, 18%, 14%); color: var(--text-primary); } .ds-evidence-row:focus-visible { outline: 2px solid var(--text-accent); outline-offset: 2px; } .ds-evidence-row small { color: hsl(220, 9%, 53%); font-size: 8px; text-transform: uppercase; } .ds-evidence-row__mark { display: block; width: 7px; height: 7px; border: 1px solid hsl(38, 63%, 70%); border-radius: 50%; background: hsl(38, 63%, 58%); }"
+    },
+    {
+      "name": "Evidence Status Chips",
+      "kind": "chip",
+      "refersTo": "evidence-chip-strong",
+      "description": "Compact confidence labels with stable green, amber, and coral meanings.",
+      "html": "<div class=\"ds-chip-row\"><span class=\"ds-evidence-chip is-strong\">Strong evidence</span><span class=\"ds-evidence-chip is-moderate\">Moderate evidence</span><span class=\"ds-evidence-chip is-contested\">Contested model</span></div>",
+      "css": ".ds-chip-row { display: flex; flex-wrap: wrap; gap: 6px; } .ds-evidence-chip { display: inline-block; padding: 4px 8px; border-radius: 6px; background: hsl(220, 18%, 15%); font: 600 10px/1 Inter, sans-serif; } .ds-evidence-chip.is-strong { color: hsl(153, 52%, 65%); } .ds-evidence-chip.is-moderate { color: hsl(44, 72%, 67%); } .ds-evidence-chip.is-contested { color: hsl(21, 78%, 68%); }"
+    },
+    {
+      "name": "Evidence Drawer",
+      "kind": "card",
+      "refersTo": "evidence-drawer",
+      "description": "Focus-managed reading surface for a selected node or route claim.",
+      "html": "<aside class=\"ds-drawer\" tabindex=\"-1\" aria-label=\"Evidence detail\"><button class=\"ds-drawer__close\" aria-label=\"Close evidence\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"m5 5 10 10M15 5 5 15\"/></svg></button><div class=\"ds-drawer__content\"><span class=\"ds-drawer__label\">EVIDENCE TYPE</span><h2>Evidence detail</h2><p class=\"ds-drawer__period\">PERIOD</p><span class=\"ds-evidence-chip is-moderate\">Moderate evidence</span><p class=\"ds-drawer__lead\">A short summary leads the evidence before the detailed interpretation.</p><p class=\"ds-drawer__body\">Longer explanation, caution, and sources follow in a calm reading column.</p></div></aside>",
+      "css": ".ds-drawer { position: relative; width: 390px; overflow: hidden; border: 1px solid hsla(211, 42%, 43%, 0.4); border-radius: 16px; background: hsla(220, 30%, 7%, 0.97); color: var(--text-primary); font-family: Inter, sans-serif; backdrop-filter: blur(24px); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48); } .ds-drawer__close { position: absolute; top: 12px; right: 12px; display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid var(--border-subtle); border-radius: 8px; background: hsl(220, 18%, 14%); color: hsl(45, 9%, 65%); cursor: pointer; } .ds-drawer__close:hover { color: var(--text-primary); border-color: hsl(220, 10%, 42%); } .ds-drawer__close:focus-visible { outline: 2px solid var(--text-accent); outline-offset: 2px; } .ds-drawer__close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; } .ds-drawer__content { padding: 24px 22px 26px; } .ds-drawer__label { color: hsl(211, 59%, 70%); font-size: 9px; font-weight: 650; letter-spacing: 0.85px; text-transform: uppercase; } .ds-drawer h2 { max-width: 26ch; padding-right: 32px; margin-top: 8px; color: hsl(45, 23%, 94%); font-size: 22px; line-height: 1.25; letter-spacing: -0.025em; } .ds-drawer__period { margin: 5px 0 11px; color: hsl(42, 76%, 68%); font-size: 11px; font-weight: 600; } .ds-evidence-chip { display: inline-block; padding: 4px 8px; border-radius: 6px; background: hsl(220, 18%, 15%); font: 600 10px/1 Inter, sans-serif; } .ds-evidence-chip.is-moderate { color: hsl(44, 72%, 67%); } .ds-drawer__lead { margin-top: 18px; color: hsl(45, 15%, 78%); font-size: 14px; font-weight: 500; line-height: 1.58; } .ds-drawer__body { margin-top: 10px; color: hsl(45, 9%, 65%); font-size: 13px; line-height: 1.65; }"
+    },
+    {
+      "name": "Mechanism Route Key",
+      "kind": "custom",
+      "refersTo": "route-key",
+      "description": "Compact semantic legend that keeps route colors bound to mechanisms.",
+      "html": "<div class=\"ds-route-key\" aria-label=\"Route mechanism legend\"><strong>MECHANISMS—NOT BORDERS</strong><div><i class=\"is-conquest\"></i><span>Conquest</span></div><div><i class=\"is-administration\"></i><span>Administration</span></div><div><i class=\"is-trade\"></i><span>Trade &amp; exchange</span></div><div><i class=\"is-successor\"></i><span>Succession &amp; afterlife</span></div></div>",
+      "css": ".ds-route-key { width: 186px; padding: 12px; border: 1px solid hsla(211, 42%, 43%, 0.38); border-radius: 12px; background: hsla(220, 28%, 8%, 0.9); color: hsl(45, 10%, 67%); font-family: Inter, sans-serif; backdrop-filter: blur(16px); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34); } .ds-route-key > strong { display: block; margin-bottom: 7px; color: hsl(220, 9%, 58%); font-size: 9px; letter-spacing: 0.8px; text-transform: uppercase; } .ds-route-key > div { display: flex; align-items: center; gap: 7px; padding: 2px 0; } .ds-route-key i { width: 20px; height: 2px; border-radius: 1px; } .ds-route-key span { font-size: 9px; } .ds-route-key .is-conquest { background: rgb(218, 91, 82); } .ds-route-key .is-administration { background: rgb(234, 164, 71); } .ds-route-key .is-trade { background: rgb(58, 181, 174); } .ds-route-key .is-successor { background: rgb(91, 151, 217); }"
+    },
+    {
+      "name": "Chapter Timeline",
+      "kind": "custom",
+      "refersTo": "timeline",
+      "description": "Bottom chronology with quiet seen states and a glowing active chapter.",
+      "html": "<div class=\"ds-timeline\"><div><span class=\"ds-timeline__period\">CURRENT PERIOD</span><strong>Current chapter title</strong></div><div class=\"ds-timeline__sequence\"><button class=\"is-seen\" aria-label=\"Previous chapter\"><span></span></button><button class=\"is-active\" aria-current=\"step\" aria-label=\"Current chapter\"><span></span></button><button aria-label=\"Next chapter\"><span></span></button></div><button class=\"ds-timeline__next\" aria-label=\"Next chapter\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"m7.5 5 5 5-5 5\"/></svg></button></div>",
+      "css": ".ds-timeline { display: grid; grid-template-columns: minmax(180px, 1fr) 2fr auto; align-items: center; gap: 22px; min-height: 96px; padding: 14px 22px; border-top: 1px solid var(--border-subtle); background: hsla(220, 28%, 8%, 0.95); color: var(--text-primary); font-family: Inter, sans-serif; backdrop-filter: blur(20px); } .ds-timeline > div:first-child { display: flex; flex-direction: column; gap: 4px; } .ds-timeline__period { color: hsl(38, 72%, 66%); font-size: 11px; font-weight: 600; letter-spacing: 0.45px; text-transform: uppercase; } .ds-timeline strong { font-size: 14px; line-height: 1.3; } .ds-timeline__sequence { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; } .ds-timeline__sequence button { height: 28px; padding: 0; border: 0; background: transparent; cursor: pointer; } .ds-timeline__sequence button > span { display: block; height: 3px; border-radius: 2px; background: hsl(220, 14%, 25%); transition: transform 150ms ease, background 150ms ease, box-shadow 150ms ease; } .ds-timeline__sequence button:hover > span, .ds-timeline__sequence .is-active > span { transform: scaleY(2.2); background: rgb(234, 164, 71); } .ds-timeline__sequence .is-seen > span { background: color-mix(in srgb, rgb(234, 164, 71) 55%, hsl(220, 14%, 25%)); } .ds-timeline__sequence .is-active > span { box-shadow: 0 4px 12px rgba(234, 164, 71, 0.35); } .ds-timeline__next { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid var(--border-subtle); border-radius: 8px; background: hsl(220, 18%, 14%); color: hsl(45, 11%, 70%); cursor: pointer; } .ds-timeline__next:hover { color: var(--text-primary); border-color: hsl(38, 35%, 48%); background: hsl(220, 18%, 18%); } .ds-timeline__next:focus-visible { outline: 2px solid var(--text-accent); outline-offset: 2px; } .ds-timeline__next svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Illuminated Evidence Atlas",
+    "overview": "Geo-Visualizer treats the dark geopolitical map as its primary material. The interface recedes into compact, cool-black translucent instruments while warm type, fine borders, and selective glows make evidence legible without turning the atlas into a dashboard detached from geography.\n\nThe system feels scholarly, cinematic, and restrained: guided chronology supplies orientation, semantic color distinguishes mechanisms and confidence, and every overlay remains subordinate to the spatial story. New modules should look like added lenses within the same atlas, not separate branded products.",
+    "keyCharacteristics": [
+      "Full-viewport dark map with luminous nodes, labels, and softly glowing route layers.",
+      "Compact glass evidence surfaces with warm text, fine borders, and 12–16px presentation corners.",
+      "Dense but quiet Inter typography, with uppercase micro-labels and tabular dates supporting chronology.",
+      "Semantic color reserved for routes, evidence status, active phases, and focus—not ornamental fill.",
+      "Guided chapter navigation that adapts from persistent desktop instruments to collapsible mobile surfaces."
+    ],
+    "rules": [
+      { "name": "The Map Is the Material Rule", "body": "Let geography occupy the full viewport; every panel, legend, and control must support map reading and preserve meaningful map visibility.", "section": "overview" },
+      { "name": "The Semantic Color Rule", "body": "Never reuse a route or evidence color decoratively; its meaning must remain stable wherever it appears.", "section": "colors" },
+      { "name": "The Warm-on-Cool Rule", "body": "Reading text stays warm against cool-black surfaces. Pure white and saturated full-surface fills are foreign to this system.", "section": "colors" },
+      { "name": "The Micro-Label Rule", "body": "Uppercase tracking belongs to metadata and navigation cues; prose and chapter titles remain sentence case for readability.", "section": "typography" },
+      { "name": "The One Active Instrument Rule", "body": "On small screens, do not stack the expanded guide, evidence drawer, and full legend over the map at once.", "section": "layout" },
+      { "name": "The Flat Map, Lifted Evidence Rule", "body": "Elevation belongs to inspectable controls and evidence surfaces; never add card shadows directly to the map or its geographic labels.", "section": "elevation" },
+      { "name": "The Curved Instrument Rule", "body": "Use 12–16px corners for floating surfaces and 6–10px corners for controls; avoid pill-shaped containers unless the content is genuinely status-like.", "section": "shapes" },
+      { "name": "The Inspectable Claim Rule", "body": "Every interactive map mark must resolve to evidence detail with date, confidence, caution, and source context; visual emphasis alone is never the explanation.", "section": "components" }
+    ],
+    "dos": [
+      "Do keep the map full-viewport and let compact evidence instruments float over it.",
+      "Do use warm primary text and quiet slate metadata on cool-black translucent surfaces.",
+      "Do keep mechanism and evidence-status colors semantically stable across map, legend, timeline, and detail.",
+      "Do use chapter-guided chronology for long historical spans and preserve tabular date alignment.",
+      "Do pair every major interactive state with a visible hover treatment and a two-pixel focus outline.",
+      "Do honor reduced-motion preferences by removing nonessential reveal motion."
+    ],
+    "donts": [
+      "Don't replace the map-first composition with a conventional card dashboard or opaque page shell.",
+      "Don't use route colors as decorative accents, gradients, or large filled surfaces.",
+      "Don't present multiple competing overlays simultaneously on narrow screens.",
+      "Don't use pure white, generic bright-blue actions, heavy borders, or high-gloss shadows.",
+      "Don't turn panel corners into pills or mix unrelated radius styles.",
+      "Don't let animation obscure evidence, delay navigation, or survive when reduced motion is requested."
+    ]
+  }
+}

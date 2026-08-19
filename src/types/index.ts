@@ -12,3 +12,12 @@ export type {
   OriginsRoute,
   OriginsRouteKind,
 } from './origins';
+export type {
+  EmpireChapter,
+  EmpireNode,
+  EmpireNodeKind,
+  EmpirePhase,
+  EmpireRoute,
+  EmpireRouteKind,
+  ImperialCycleStage,
+} from './empires';

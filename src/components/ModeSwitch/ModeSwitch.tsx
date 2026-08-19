@@ -5,6 +5,7 @@ import './ModeSwitch.css';
 const OPTIONS: Array<{ id: AppMode; label: string }> = [
   { id: 'culture', label: 'Culture atlas' },
   { id: 'origins', label: 'Human origins' },
+  { id: 'empires', label: 'Empires & legacies' },
 ];
 
 export function ModeSwitch() {
@@ -26,4 +27,3 @@ export function ModeSwitch() {
     </div>
   );
 }
-

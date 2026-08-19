@@ -36,6 +36,14 @@ The Origins module follows five overlapping processes from early *Homo sapiens* 
 
 The module must not label every farming tradition as an uncontested independent origin. It must not describe the Indus Civilization as a simple union of “Iranian” and “South Indian” peoples. Ancient-DNA ancestry components are not modern ethnic identities, and genes do not by themselves identify a language.
 
+### Empires and legacies
+
+The Empires module begins with Akkad and follows fourteen comparisons through ancient continental systems, connected medieval worlds, oceanic and industrial empires, world-war rupture, decolonization, and modern state and continental institutions.
+
+It maps mechanisms rather than maximum borders. Conquest, administration, voluntary exchange, religion and language, coerced movement, extraction, and successor influence must remain visually and analytically distinct. Each chapter identifies an imperial-cycle lens—formation, expansion, consolidation, fragmentation, or afterlife—without treating those stages as a universal biological life cycle.
+
+The final phase explains modern countries, federations, the United Nations, the European Union, and the African Union as different and historically contingent systems. No present country should be presented as the inevitable or unchanged descendant of an ancient empire.
+
 ## Interaction and visual continuity
 
 - Preserve the established dark map, compact glass panels, warm text, and evidence colors.
@@ -43,6 +51,6 @@ The module must not label every farming tradition as an uncontested independent 
 - Every guided claim needs a date range, evidence status, methodological caution, and linked research anchors.
 - Deep time should use guided chapters rather than a single linear slider that compresses later history into an unusable interval.
 
-## Content boundary for Origins v1
+## Content boundary between modules
 
-Origins v1 stops at the emergence of the earliest large states and empires. Later imperial, medieval, colonial, and modern political history remains future scope.
+Origins stops at the emergence of the earliest large states and empires. Empires begins with Akkad and runs to the formation of the present interstate and continental order. The culture atlas remains the place for finer-grained stories of texts, mythology, art, translation, and living reception that cross those political periodizations.

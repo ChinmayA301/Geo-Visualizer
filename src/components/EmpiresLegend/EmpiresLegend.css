@@ -1,0 +1,29 @@
+@import '../OriginsLegend/OriginsLegend.css';
+
+.empires-legend {
+  border-color: hsla(211, 42%, 43%, 0.38);
+  grid-template-columns: repeat(4, auto);
+}
+
+@media (min-width: 761px) and (max-width: 980px) {
+  .empires-legend { display: none; }
+}
+
+@media (max-width: 760px) {
+  .empires-legend {
+    right: 8px;
+    bottom: 112px;
+    left: 8px;
+    display: grid;
+    width: auto;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px 8px;
+    padding: 7px 10px;
+    border-radius: 10px;
+  }
+  .empires-legend > strong { display: none; }
+  .empires-legend > div { min-width: 0; gap: 4px; padding: 0; }
+  .empires-legend > div > span { width: 11px; flex: 0 0 auto; }
+  .empires-legend small { overflow: hidden; font-size: 7px; text-overflow: ellipsis; white-space: nowrap; }
+  .empires-legend p { display: none; }
+}

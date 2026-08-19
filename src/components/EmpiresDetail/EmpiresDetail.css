@@ -1,0 +1,10 @@
+@import '../OriginsDetail/OriginsDetail.css';
+
+.empires-detail {
+  border-color: hsla(211, 42%, 43%, 0.4);
+  background: hsla(220, 30%, 7%, 0.97);
+}
+
+.empires-detail .origins-detail__label { color: hsl(211, 59%, 70%); }
+.empires-detail .origins-detail__period { color: hsl(42, 76%, 68%); }
+.empires-detail .origins-detail__route svg { stroke: hsl(211, 66%, 68%); }
